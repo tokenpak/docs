@@ -15,6 +15,5 @@ adapter metadata live in [tokenpak/registry](https://github.com/tokenpak/registr
 
 ## License
 
-The TokenPak open-source core is licensed under Apache-2.0. TokenPak Pro and
-hosted services are proprietary. See [LICENSE](LICENSE) and
+TokenPak is licensed under Apache-2.0. See [LICENSE](LICENSE) and
 [security reporting](SECURITY.md).
