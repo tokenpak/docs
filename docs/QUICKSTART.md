@@ -108,9 +108,18 @@ client = anthropic.Anthropic(
 
 ```bash
 tokenpak status
+tokenpak cache-audit --hours 24
+tokenpak reroute status --hours 24
 ```
 
-You should see the proxy up, the request count climbing, and per-session token metrics.
+You should see the proxy up, the request count climbing, your prompt-cache hit
+rate, and any active sessions where cold-starting with a TIP Handoff Pak beats
+continuing. You can also test continue-vs-cold-start math offline with zero API
+calls:
+
+```bash
+tokenpak reroute simulate --history-tokens 80000 --cache expired
+```
 
 Check health:
 

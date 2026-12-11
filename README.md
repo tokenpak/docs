@@ -1,13 +1,13 @@
 # TokenPak Documentation
 
-This repository builds the public documentation for TokenPak. TokenPak is a
-local proxy for coding agents that records each request and shows how far the
-session can go: measured usage, estimated cost, burn and runway.
+This repository builds the public documentation for TokenPak — the local TIP
+control plane for coding agents: automatic Session Reroute with TIP Handoff
+Paks, pre-send Spend Guard circuit breakers, prompt-cache forensics, calibrated
+spend and time forecasting, and portable Knowledge Paks.
 
-It is for developers evaluating, installing, or operating the open-source
-`tokenpak` package. Start with the [Quick Start](docs/QUICKSTART.md), then use
-the [client guides](docs/guides/claude-code.md), [CLI reference](docs/cli-reference.md),
-and [troubleshooting guide](docs/troubleshooting.md) as needed.
+Start with the [Quick Start](docs/QUICKSTART.md), then explore
+[Session Reroute](docs/reroute.md), the [client guides](docs/guides/claude-code.md),
+[CLI reference](docs/cli-reference.md), and [troubleshooting guide](docs/troubleshooting.md).
 
 The package source and release notes live in
 [tokenpak/tokenpak](https://github.com/tokenpak/tokenpak); protocol schemas and
