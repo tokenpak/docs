@@ -1,62 +1,48 @@
 ---
-title: "features"
+title: "Features"
 created: 2026-03-24T19:05:55Z
+updated: 2026-12-10
 ---
 # Feature Matrix
 
-The features on this page are part of the open-source core, licensed under Apache 2.0. Pro is a separate, proprietary package.
+All capabilities on this page ship in the Apache-2.0 open-source `tokenpak` package and run locally on `127.0.0.1`.
 
 ---
 
-## Core Features
+## Core Capabilities
 
 | Category | Feature | Status | Notes |
 |----------|---------|--------|-------|
-| **Core Routing** | Multiple provider adapters | ✅ | Built-in adapters: Anthropic, OpenAI (chat, responses and Codex), Google Gemini, xAI Grok, plus a passthrough adapter |
-| | Fallback chains | ⚠️ | Not active by default; routing policy is configuration and observe-mode records |
-| | Circuit breaker | ⚠️ | Spend Guard is a pre-send circuit breaker that blocks runaway requests before the provider call |
-| **Token Management** | Token counting (all providers) | ✅ | Unified across Anthropic, OpenAI, Google |
-| | Cost tracking | ✅ | Basic tracking + reporting |
-| **Compression** | Deduplication | ✅ | Remove repeated content |
-| | Document compression | ✅ | Summarize long docs |
-| | Instruction table | ✅ | Compress repetitive instructions |
-| **Error Handling** | Normalized error messages | ✅ | Consistent across providers |
-| | Automatic retries | ⚠️ | Not verified against the current release |
-| | Error telemetry | ✅ | Log error types and frequency |
-| **Observability** | Request logging | ✅ | Metadata only (model, token counts, latency, cost); prompt and response bodies are not stored by default |
-| | Token usage reports | ✅ | CSV export, JSON export |
-| **Agentic** | Error normalization | ✅ | Convert errors to agent-readable format |
-| | Streaming support | ✅ | Handle streaming + non-streaming |
-| **Vault Integration** | Document indexing | ✅ | Index local files (.md, .txt, .pdf) |
-| | Semantic search | ✅ | Search vault by meaning |
-| | Context injection | ⚠️ | Off by default; enabling it is an explicit decision (`TOKENPAK_VAULT_INJECTION`) |
-| | Symbol extraction | ✅ | Extract functions, classes, variables |
-| | AST parsing | ✅ | Parse code structure |
-| | Chunk optimization | ✅ | Smart chunking for injection |
-| | Watcher mode | ✅ | Live re-index on file changes |
-| **CLI** | `serve` command | ✅ | Start the proxy |
-| | `preview` command | ✅ | Dry-run compression on a file (shows token savings) |
-| | `benchmark` command | ✅ | Test compression on a document |
-| | `validate` command | ✅ | Validate a TokenPak JSON file against the schema |
-| | `report` command | ✅ | Generate usage reports |
+| **Session Control** | Automatic Session Reroute (`tokenpak reroute`) | ✅ | Continue-vs-cold-start break-even forecasting, expired-cache TTL rewrite detection, topic-drift detection, TIP Handoff Paks, `advise` headers & `enforce` HTTP 402 mode |
+| | Pre-Send Spend Guard | ✅ | Pre-send circuit breaker with context-window protection on by default, opt-in per-request & rolling session dollar caps, and inline `[TIP: allow=once max=$X]` release |
+| **Cache & Forecasting** | Prompt-Cache Forensics (`tokenpak cache-audit`) | ✅ | Read-only `monitor.db` audit of hit rates, net provider cache savings vs. write overhead, median TTFB, and exact cache-invalidation root causes |
+| | Calibrated Spend & Time Forecasting | ✅ | Empirical-Bayes p50/p90 output/cost/TTFB/duration bands (`/v1/messages/forecast`) + split-conformal session runway in Claude Code, Codex, and `tokenpak status` |
+| **TIP Spine** | Portable Knowledge Paks (`tokenpak pak`) | ✅ | Local-first TIP-1.x Paks (Handoff, Vault, Recall, Decision), JSON schemas, and conformance checks (`tokenpak doctor --conformance`) |
+| | Lazy `ctx://` Context & Handoff Toolkit (`tokenpak ica`) | ✅ | Content-addressed lazy `ctx://` chunks (`tokenpak ica hook`), CTP codebooks, calibrated deferral routing, and multi-arm fidelity gates |
+| **Core Proxy** | Multiple provider adapters | ✅ | Built-in adapters for Anthropic, OpenAI (Chat, Responses, Codex), Google Gemini, xAI Grok, plus passthrough |
+| | Byte-preserved passthrough | ✅ | Default forwarding leaves conversation turns byte-identical so provider prompt caches stay warm |
+| | Routing policy | ⚠️ | Configuration and observe-mode records; automatic model changes and fallback enforcement are opt-in |
+| **Observability** | Local SQLite Flight Recorder (`monitor.db`) | ✅ | Metadata-only request ledger (model, tokens, cache reads/writes, latency, causal cost attribution); prompt bodies are not stored by default |
+| | Token usage & savings reports | ✅ | CLI (`tokenpak cost`, `tokenpak savings`, `tokenpak report`), CSV/JSON export, TUI & web dashboard |
+| **Vault Integration** | Document indexing & semantic search | ✅ | Index local files (`.md`, `.txt`, `.pdf`, code AST/symbols) and search without an LLM call |
+| | Context injection | ⚠️ | Off by default; opt-in via `TOKENPAK_VAULT_INJECTION` |
+| **Optional Context Tools** | Explicit compaction & recipes | ✅ | Opt-in `tokenpak compress`, `tokenpak preview`, `tokenpak demo`, A/B replay, and 57 customizable YAML recipes |
+| **Security & Errors** | Normalized errors & outbound DLP | ✅ | Consistent JSON error shapes across providers + local secret scanning (`warn` / `redact` / `block`) |
 
 ---
 
 ## Feature Details
 
-### Core Proxy
+### Local Proxy & Pre-Send Control
 
-Provider adapters, tool-schema handling, streaming and passthrough. Routing policy is configuration and observe-mode records; automatic fallback is not active by default.
-
-TokenPak's primary usage model is to run the local proxy and point your existing provider SDK or tool at it via a base URL — no application code changes required:
+Point your coding agent or provider SDK at `http://127.0.0.1:8766` — no application code changes required:
 
 ```bash
-# Start the proxy (default: http://127.0.0.1:8766)
-tokenpak serve
+# Start the local proxy with calibrated session runway footer
+tokenpak serve --profile balanced --stats-footer
 ```
 
 ```python
-# Use the standard Anthropic SDK, routed through TokenPak
 import anthropic
 
 client = anthropic.Anthropic(
@@ -70,87 +56,51 @@ response = client.messages.create(
 )
 ```
 
-### Token & Cost Tracking
+### Automatic Session Reroute & TIP Handoff Paks
 
-TokenPak tracks per-request token usage and savings server-side. Inspect them over HTTP or via the CLI:
+TokenPak evaluates continue-vs-cold-start economics on every request (`advise` mode by default, or `enforce` mode with HTTP `402` and `[TIP: reroute=skip]`), and exposes both a CLI and a local HTTP endpoint (`POST /v1/messages/reroute`). See the [Session Reroute guide](reroute.md).
+
+### Prompt-Cache Forensics & Calibrated Forecasting
+
+Inspect cache health and per-request telemetry locally with zero provider calls:
 
 ```bash
-curl http://127.0.0.1:8766/stats/last    # most recent request
-tokenpak stats                           # registry totals
-tokenpak savings                         # tokens and cost saved
+tokenpak cache-audit --hours 24          # hit rates, net cache savings, invalidation causes
+tokenpak reroute status --hours 24       # active config + saveable session reroutes
+tokenpak status                          # proxy health, Spend Guard, session runway
+tokenpak savings                         # causal savings ledger
 ```
 
-### Compression
+### Optional Explicit Compaction
 
-Deduplication, doc compression, instruction table, budget tracking, fidelity tiers
-
-Explicit compression tools are opt-in and designed to preserve meaning; verify on your workload. The default proxy forwards the request and preserves conversation turns.
-
-### Error Handling
-
-Normalized errors are returned as consistent JSON. Retries, circuit breaking and fallback chains are not verified against the current release and automatic fallback enforcement is not active by default; routing policy is configuration and observe-mode records. See the [Error Handling Guide](./error-handling.md).
-
-### Vault Features
-
-Indexing, search, symbol extraction, AST parsing, chunking, watcher, SQLite backend. Context injection is off by default.
-
-```yaml
-vault:
-  enabled: true
-  root: "~/my-vault"
-  auto_inject: true  # Automatically add relevant docs
-```
+Explicit compaction tools (`tokenpak compress`, `tokenpak preview`, `tokenpak demo`) are opt-in and preserve role-bearing conversation turns on the default passthrough path so provider prompt caches stay intact.
 
 ---
 
-## Installation & Usage
-
-```bash
-pip install tokenpak
-tokenpak serve
-```
-
----
-
-## Configuration Reference
-
-### Basic config.yaml
+## Configuration Example
 
 ```yaml
 proxy:
   port: 8766
   host: 127.0.0.1
 
-provider: anthropic
-
-compression:
+reroute:
   enabled: true
+  mode: advise             # off | advise | enforce
+  horizon_turns: 6
+  drift_threshold: 0.72
 
-telemetry:
+spend_guard:
   enabled: true
-  log_file: /tmp/tokenpak.log
-
-vault:
-  enabled: true
-  root: ~/my-vault
+  default_context_window_percent: 90
+  block_cost_usd: 0.0      # set > 0 to enforce per-request dollar cap
+  session_block_cost_usd: 0.0
 ```
-
----
-
-## Feature Roadmap
-
-These items are on the roadmap and are **not part of the current OSS beta surface** — they are directions, not commitments. For exactly what ships in the beta today, see the [feature overview](index.md).
-
-- Multi-turn conversation history management
-- Vision / multimodal support
-- Advanced batch processing
-
-> TokenPak already ships deterministic **Prompt Packing** today (see the [feature overview](index.md)); it interoperates with provider-side prompt caching rather than replacing it.
 
 ---
 
 ## Support & Licensing
 
-**License:** Apache 2.0 for the open-source core. The TokenPak name and logo are not licensed under it. Pro is a separate, proprietary package.
+**License:** Apache 2.0. The TokenPak name and logo are trademarks of TokenPak and are not licensed under Apache 2.0.
 
-See [README](index.md) for more information.
+See [Home](index.md) for the full documentation map.
