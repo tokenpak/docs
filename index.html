@@ -540,10 +540,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-ships-in-the-oss-beta" class="md-nav__link">
+  <a href="#core-capabilities" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What ships in the OSS beta
+        Core capabilities
       
     </span>
   </a>
@@ -883,6 +883,41 @@
     
   </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="reroute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session Reroute
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
   
 
       </a>
@@ -3177,10 +3212,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-ships-in-the-oss-beta" class="md-nav__link">
+  <a href="#core-capabilities" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What ships in the OSS beta
+        Core capabilities
       
     </span>
   </a>
@@ -3243,79 +3278,84 @@
 
 
 <h1 id="tokenpak">TokenPak<a class="headerlink" href="#tokenpak" title="Permanent link">&para;</a></h1>
-<p><strong>TokenPak is the open logistics layer for AI context.</strong></p>
-<p>TokenPak is a local proxy for coding agents that records each request and shows how far the session can go: measured usage, estimated cost, burn and runway.</p>
-<p><strong>Know how far your agent can go.</strong></p>
+<p><strong>The local TIP control plane for coding agents.</strong></p>
+<p>TokenPak sits locally on <code>127.0.0.1</code> between Claude Code, Codex, or your LLM SDK
+and your upstream provider. Default passthrough preserves conversation turns
+byte-for-byte so provider prompt caches stay warm, while giving you real-time
+visibility and pre-send economic control over every request.</p>
+<p><strong>Know how far your agent can go — and exactly when to start fresh.</strong></p>
 <ul>
-<li><strong>Today (release 1.31.0):</strong> request records and receipts; the session trip
-  computer (measured usage, estimated cost, burn and runway; forecasts are
-  ranges, not guarantees, and appear only once a model has enough local
-  history), on by default in the Claude Code footer and the Codex pane from
-  1.27.0 and in <code>tokenpak status</code>; Spend Guard limits; and explicit context
-  tools. Pro, a separate licensed package, adds stay-versus-fresh session
-  comparisons with measurements and an explicit confirm or decline. There is no
-  self-service purchase; write to hello@tokenpak.ai about access.</li>
-<li><strong>Planned:</strong> calibrated forecasts for more model and effort combinations; Pro
-  reroute recommendations once calibration evidence exists; and any automation
-  later, gated separately.</li>
+<li><strong>Automatic Session Reroute (<code>tokenpak reroute</code>):</strong> Evaluates continue-vs-cold-start
+  break-even economics on every turn across warm prompt caches, expired 5-minute
+  TTL <code>1.25×</code> rewrite penalties, and off-topic topic pivots. Generates a compact
+  <strong>TIP-1.x Handoff Pak</strong> automatically (<code>advise</code> response headers by default, or
+  <code>enforce</code> HTTP <code>402</code> circuit breaker with <code>[TIP: reroute=skip]</code>). See
+  <a href="reroute/">Session Reroute</a>.</li>
+<li><strong>Pre-Send Spend Guard:</strong> Stops runaway token spikes and rolling session drain
+  before provider send with structured HTTP <code>402</code> responses and inline
+  <code>[TIP: allow=once max=$X]</code> release.</li>
+<li><strong>Prompt-Cache Forensics (<code>tokenpak cache-audit</code>):</strong> Reads your local SQLite
+  flight recorder (<code>monitor.db</code>) to report true prompt-cache hit rates, net
+  provider cache savings vs. write overhead, median TTFB, and exact cache-invalidation
+  root causes (<code>tools_changed</code>, <code>mcp_server_added</code>, <code>system_changed</code>,
+  <code>cache_control_position_changed</code>).</li>
+<li><strong>Calibrated Spend &amp; Time Forecasting (<code>/v1/messages/forecast</code>):</strong> Empirical-Bayes
+  p50/p90 output token, cost, TTFB, and duration bands blended from your own
+  session and model history, plus split-conformal session runway in the Claude
+  Code footer, Codex pane, and <code>tokenpak status</code>. Models without enough local
+  history honestly show <code>learning</code>.</li>
+<li><strong>TIP Spine — Portable Knowledge Paks &amp; Lazy <code>ctx://</code> Context:</strong> Structured,
+  local-first TIP-1.x Paks (Handoff Paks, Vault Paks), lazy content-addressed
+  <code>ctx://</code> chunks (<code>tokenpak ica hook</code>), semantic vault indexing, and optional
+  cache-safe compaction tools when you explicitly opt in.</li>
 </ul>
-<p><strong>Who it's for.</strong> Developers and tech leads running long coding-agent sessions
-in Claude Code or Codex who want to see what a session has used, what finishing
-will likely cost, and how far it can go.</p>
-<p>This page is for developers evaluating or getting started with TokenPak.
-TokenPak sits between your AI tools and the upstream LLM provider, with its
-proxy listening on <code>127.0.0.1</code>. The default proxy preserves conversation turns,
-evaluates configured Spend Guard limits before provider send, and records
-request results locally. Explicit compression operations can reduce eligible
-content; the default path does not promise automatic token savings. Provider-bound requests
-still travel to the selected upstream provider; TokenPak operates no cloud
-relay and requires no application code changes.</p>
-<div class="admonition note">
-<p class="admonition-title">v1.31.0</p>
-<p>The commands below, <a href="QUICKSTART/">Quick Start</a>,
-<a href="api-reference/">extended API reference</a>, and
-<a href="DOCKER/">Docker guide</a> describe TokenPak <strong>v1.31.0</strong>, the currently
-published release on PyPI (<code>pip install tokenpak</code>). The separate
-<a href="installation/">Installation page</a> retains older-release guidance; use
-the Quick Start for the current setup path. See the
-<a href="upgrading/">1.31.0 upgrade guide</a> for the pending-update display,
-<code>tokenpak update apply</code>, the <code>tokenpak home migrate</code> merge and the note for
-installs with state in both home folders. If you use Pro, read it before
-upgrading: Pro 0.6.1 supports exactly OSS 1.31.0, and Pro 0.6.0 supports
-exactly OSS 1.30.3 and refuses 1.31.0, so upgrade both packages together. Other pages with explicit version
-pins describe the release line named on that page.</p>
-</div>
+<p>Provider-bound requests travel directly to your configured provider; TokenPak
+operates no cloud relay and requires no application code changes.</p>
 <hr />
-<h2 id="what-ships-in-the-oss-beta">What ships in the OSS beta<a class="headerlink" href="#what-ships-in-the-oss-beta" title="Permanent link">&para;</a></h2>
+<h2 id="core-capabilities">Core capabilities<a class="headerlink" href="#core-capabilities" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Context tools and truthful receipts</strong> — explicit compression operations can
-  reduce eligible content. Role-bearing conversation history remains intact;
-  byte-preserved proxy requests report zero product-attributed reduction. Use
-  <a href="measurement-methodology/">measurement methodology</a> to interpret savings
-  and compare counting methods.</li>
-<li><strong>Local proxy on 127.0.0.1</strong> — processing and records stay local; provider-bound
-  prompts and credentials are sent to the upstream provider you configure, not
-  to a TokenPak cloud service.</li>
-<li><strong>Spend Guard</strong> — pre-send circuit breaker with rolling caps; blocks runaway requests before they reach the provider and returns a clear release directive.</li>
-<li><strong>Client integrations</strong> — tested SDK adapters: OpenAI SDK, Anthropic SDK and
-  LiteLLM; first-class integrations: Claude Code and Codex. Cursor, Cline,
-  Continue and Aider are compatibility targets, not yet independently verified.</li>
-<li><strong>Savings Ledger + local dashboard</strong> — every request logged to a local SQLite store with causal attribution; TUI + web dashboard.</li>
-<li><strong>Vault indexing + semantic search</strong> — index your codebase, search without an LLM call.</li>
-<li><strong>TIP-1.0 protocol contracts</strong> — canonical headers, metadata fields, capability labels, manifest schemas. Conformance gate runnable via <code>tokenpak doctor --conformance</code>.</li>
-<li><strong>Pak recall (read-only)</strong> — storage, FTS, <code>tokenpak pak inspect</code>. Scoring and assembly are not part of the OSS beta.</li>
-<li><strong>Three built-in setup profiles and packaged compression recipes</strong> — minimal, balanced, and aggressive profiles plus customizable packaged YAML recipes.</li>
-<li><strong>Companion forecast footer</strong> — visible by default in interactive Claude Code and Codex launches. See <a href="companion-session-forecast/">terminal forecasts</a> for prerequisites, estimates and opt-out settings.</li>
-<li><strong>Session economics trip computer</strong> — a deterministic spent/burn/binding-runway/guard-state summary built only from completed local ledger rows, on <code>tokenpak status</code>, the dashboard, and an MCP tool. Forecasts are estimates shown as ranges, not guarantees; a model and effort combination reports an explicit <code>learning</code> state until it has enough local history.</li>
+<li><strong>TIP Session Reroute (<code>tokenpak reroute</code>, <code>POST /v1/messages/reroute</code>)</strong> —
+  continue-vs-cold-start cost curve simulation, expired-cache TTL rewrite detection,
+  topic-pivot detection, and automatic TIP Handoff Pak generation. See
+  <a href="reroute/">Session Reroute</a>.</li>
+<li><strong>Pre-Send Spend Guard</strong> — context-window protection on by default, plus opt-in
+  per-request and rolling session dollar caps that pause before upstream send.</li>
+<li><strong>Prompt-Cache Forensics (<code>tokenpak cache-audit</code>)</strong> — inspect hit rates, net
+  provider cache savings, median cache-read share, median TTFB, and top
+  cache-invalidation causes from <code>monitor.db</code>.</li>
+<li><strong>Session Trip Computer &amp; Calibrated Forecasting</strong> — measured usage, empirical
+  per-request cost/time bands, and walk-forward split-conformal session runway in
+  Claude Code, Codex, and <code>tokenpak status</code>. See
+  <a href="companion-session-forecast/">terminal forecasts</a>.</li>
+<li><strong>Local Flight Recorder &amp; Causal Attribution</strong> — every request recorded locally
+  in SQLite with causal attribution that keeps provider cache reuse separate from
+  optional explicit compaction. See <a href="SAVINGS/">Savings</a> and
+  <a href="measurement-methodology/">measurement methodology</a>.</li>
+<li><strong>TIP-1.0 Protocol Contracts &amp; Portable Paks</strong> — canonical headers, metadata
+  fields, capability labels, manifest schemas, Handoff Paks, Vault Paks, and
+  conformance checks via <code>tokenpak doctor --conformance</code>.</li>
+<li><strong>First-Class &amp; SDK Client Support</strong> — first-class Claude Code and Codex
+  integrations; tested Anthropic SDK, OpenAI SDK, and LiteLLM adapters;
+  compatibility targets for Cursor, Cline, Continue, and Aider.</li>
+<li><strong>Vault Indexing &amp; Semantic Search</strong> — index your codebase locally and search
+  without an LLM call.</li>
+<li><strong>Optional Cache-Safe Context Tools</strong> — explicit compaction commands
+  (<code>tokenpak compress</code>, <code>tokenpak preview</code>, <code>tokenpak demo</code>), customizable YAML
+  recipes, and A/B replay.</li>
 </ul>
 <hr />
 <h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>tokenpak
-tokenpak<span class="w"> </span>setup<span class="w"> </span>--start
-<span class="c1"># Then point your client at http://127.0.0.1:8766</span>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>tokenpak<span class="w">                         </span><span class="c1"># or: pip install tokenpak</span>
+tokenpak<span class="w"> </span>serve<span class="w"> </span>--profile<span class="w"> </span>balanced<span class="w"> </span>--stats-footer<span class="w"> </span><span class="c1"># terminal 1</span>
+tokenpak<span class="w"> </span>codex<span class="w">                                   </span><span class="c1"># terminal 2 (or: tokenpak claude)</span>
+</code></pre></div>
+<p>Then inspect your cache health and session reroute economics:</p>
+<div class="highlight"><pre><span></span><code>tokenpak<span class="w"> </span>cache-audit<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span>
+tokenpak<span class="w"> </span>reroute<span class="w"> </span>status<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span>
+tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">80000</span><span class="w"> </span>--cache<span class="w"> </span>expired
 </code></pre></div>
 <p>→ <a href="QUICKSTART/">5-minute Quick Start</a>
-→ <a href="installation/">Older-release installation guide</a></p>
+→ <a href="reroute/">Session Reroute Guide</a></p>
 <hr />
 <h2 id="documentation-map">Documentation map<a class="headerlink" href="#documentation-map" title="Permanent link">&para;</a></h2>
 <table>
@@ -3327,16 +3367,20 @@ tokenpak<span class="w"> </span>setup<span class="w"> </span>--start
 </thead>
 <tbody>
 <tr>
-<td><a href="installation/">Installation</a></td>
-<td>Older-release installation guidance; use the Quick Start for v1.31.0</td>
+<td><a href="QUICKSTART/">Quick Start</a></td>
+<td>Install, start the local proxy, connect Claude Code/Codex/SDKs, verify receipts</td>
 </tr>
 <tr>
-<td><a href="QUICKSTART/">Quick Start</a></td>
-<td>Setup wizard, client integration, first request receipt, including zero savings</td>
+<td><a href="reroute/">Session Reroute</a></td>
+<td>Continue-vs-cold-start forecasting, topic-drift detection, and TIP Handoff Paks</td>
+</tr>
+<tr>
+<td><a href="companion-session-forecast/">Terminal Forecasts</a></td>
+<td>Calibrated session runway in Claude Code and Codex</td>
 </tr>
 <tr>
 <td><a href="configuration/">Configuration</a></td>
-<td>How configuration works (env vars + YAML, precedence)</td>
+<td>YAML + environment variables (<code>reroute:</code>, <code>spend_guard:</code>, proxy settings)</td>
 </tr>
 <tr>
 <td><a href="env-vars/">Environment Variables</a></td>
@@ -3344,39 +3388,35 @@ tokenpak<span class="w"> </span>setup<span class="w"> </span>--start
 </tr>
 <tr>
 <td><a href="cli-reference/">CLI Reference</a></td>
-<td>Every verb, flag, and exit code (auto-generated)</td>
+<td>Verbs, flags, and exit codes</td>
 </tr>
 <tr>
 <td><a href="architecture/">Architecture</a></td>
-<td>Three planes, modular subsystems, proxy-centered design</td>
+<td>Three planes, TIP spine, and proxy-centered design</td>
 </tr>
 <tr>
 <td><a href="SAVINGS/">Savings</a></td>
-<td>How TokenPak attributes savings causally</td>
+<td>Causal attribution of provider cache hits vs. explicit compaction</td>
 </tr>
 <tr>
 <td><a href="SECURITY/">Security</a></td>
-<td>Auth tokens, TLS, audit logging, data privacy</td>
+<td>Auth tokens, TLS, DLP scanning, audit logging, data privacy</td>
 </tr>
 <tr>
 <td><a href="troubleshooting/">Troubleshooting</a></td>
-<td>Common symptoms and fixes that work</td>
+<td>Common symptoms and fixes</td>
 </tr>
 <tr>
 <td><a href="KNOWN_LIMITATIONS/">Known Limitations</a></td>
-<td>Current OSS-beta limitations, intentional-vs-bug status, and workarounds</td>
+<td>Current scope boundaries and workarounds</td>
 </tr>
 <tr>
-<td><a href="faq/">FAQ</a></td>
-<td>General questions</td>
-</tr>
-<tr>
-<td><a href="recall/">Recall overview</a></td>
-<td>Paks, reason codes, risk flags — the OSS data plane</td>
+<td><a href="recall/">Recall Overview</a></td>
+<td>Portable Paks, reason codes, and risk flags</td>
 </tr>
 <tr>
 <td><a href="guides/claude-code/">Client Guides</a></td>
-<td>Per-client integration walkthroughs (Claude Code, Codex CLI, Gemini CLI, OpenAI/Anthropic SDK); Cursor, Cline, Continue and Aider are compatibility targets, not yet independently verified</td>
+<td>Per-client walkthroughs (Claude Code, Codex CLI, Gemini CLI, Anthropic/OpenAI SDK)</td>
 </tr>
 </tbody>
 </table>
@@ -3384,8 +3424,7 @@ tokenpak<span class="w"> </span>setup<span class="w"> </span>--start
 <h2 id="source-and-package">Source and package<a class="headerlink" href="#source-and-package" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>GitHub</strong>: <a href="https://github.com/tokenpak/tokenpak">github.com/tokenpak/tokenpak</a></li>
-<li><strong>PyPI</strong>: <a href="https://pypi.org/project/tokenpak">pypi.org/project/tokenpak</a></li>
-<li><strong>License</strong>: Apache 2.0</li>
+<li><strong>PyPI</strong>: <a href="https://pypi.org/project/tokenpak/">pypi.org/project/tokenpak</a></li>
 </ul>
 
 

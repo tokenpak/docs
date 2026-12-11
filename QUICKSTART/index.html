@@ -1047,6 +1047,41 @@
   
   
     <li class="md-nav__item">
+      <a href="../reroute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session Reroute
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../configuration/" class="md-nav__link">
         
   
@@ -3595,8 +3630,15 @@ temporary-session behavior when another Codex session is already running.</p>
 </code></pre></div>
 <h2 id="verify-it-works">Verify it works<a class="headerlink" href="#verify-it-works" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>tokenpak<span class="w"> </span>status
+tokenpak<span class="w"> </span>cache-audit<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span>
+tokenpak<span class="w"> </span>reroute<span class="w"> </span>status<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span>
 </code></pre></div>
-<p>You should see the proxy up, the request count climbing, and per-session token metrics.</p>
+<p>You should see the proxy up, the request count climbing, your prompt-cache hit
+rate, and any active sessions where cold-starting with a TIP Handoff Pak beats
+continuing. You can also test continue-vs-cold-start math offline with zero API
+calls:</p>
+<div class="highlight"><pre><span></span><code>tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">80000</span><span class="w"> </span>--cache<span class="w"> </span>expired
+</code></pre></div>
 <p>Check health:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://127.0.0.1:8766/health
 </code></pre></div>
