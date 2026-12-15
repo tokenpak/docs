@@ -41,6 +41,7 @@ nav:
   - Home: index.md
   - Getting Started:
     - Installation: installation.md
+    - Python SDK: guides/python-sdk.md
     - Quick Start: QUICKSTART.md
     - Comparison: comparison.md
     - Compatibility: COMPATIBILITY.md
@@ -60,6 +61,7 @@ nav:
     - Measurement Methodology: measurement-methodology.md
     - Token Counting Methods: token-counting-methods.md
     - Upgrading: upgrading.md
+    - Upgrading to 1.31.0: upgrading-1.31.0.md
     - Upgrading to 1.27.0: upgrading-1.27.0.md
     - Terminal forecasts: companion-session-forecast.md
     - Upgrading to 1.26.0: upgrading-1.26.0.md

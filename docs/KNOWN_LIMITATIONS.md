@@ -3,18 +3,12 @@ title: "Known Limitations — OSS beta"
 rung: 2
 audience: Developers evaluating or running the TokenPak OSS beta who want an honest account of what isn't production-quality yet.
 updated: 2026-10-07
-status: current
+status: historical
 ---
 
 # Known Limitations — OSS beta
 
-This page documents current, honest limitations of the **OSS beta**
-(`pip install tokenpak`, **v1.31.0**). If a capability described elsewhere in
-these docs isn't shipping the way the rest of the docs imply, it shows up
-here — that is the point of this page. Each entry states what's limited,
-whether it's an intentional scope choice or a known defect, the honest
-current behavior, a workaround if one exists, and the condition under which
-the entry will be retired or updated.
+This page records limitations documented for the 1.31.0 beta. For subsequent changes, see the [upgrade guide](upgrading.md) and [release notes](https://github.com/tokenpak/tokenpak/releases). Check the version installed in your environment before applying a workaround.
 
 If you hit something not listed here, file it at
 [github.com/tokenpak/tokenpak/issues](https://github.com/tokenpak/tokenpak/issues).
@@ -46,7 +40,7 @@ The resolver never creates directories on its own. Some docs and examples
 still reference `~/.tokenpak/`; both paths work today. The license file is the
 one exception: since 1.30.3 it is looked up on its own, so a license in
 `~/.tokenpak/` is found even when `~/.tpk/` holds other state. See the
-[1.30.3 upgrade guide](upgrading.md#license-lookup-in-the-older-home-folder).
+[1.30.3 upgrade guide](upgrading-1.31.0.md#license-lookup-in-the-older-home-folder).
 
 **Workaround:** run `tokenpak config migrate` to move an existing legacy
 install to the canonical path explicitly.

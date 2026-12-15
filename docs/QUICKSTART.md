@@ -2,7 +2,7 @@
 title: "TokenPak quickstart: your first measured receipt"
 rung: 1
 audience: Developers installing TokenPak for the first time.
-updated: 2026-10-07
+updated: 2026-12-15
 status: current
 ---
 
@@ -16,7 +16,7 @@ changing your code. The reference target is five minutes.
 ## Install
 
 ```bash
-pip install tokenpak
+python -m pip install tokenpak
 ```
 
 Requires **Python 3.10+** (classifiers declare 3.10–3.13; on 3.13, the optional `tree-sitter-languages` wheel is unavailable and affected features gracefully degrade).
@@ -27,6 +27,10 @@ Verify your installation works:
 tokenpak --help
 tokenpak status
 ```
+
+## Try it offline
+
+Run `tokenpak demo` for a sample session without a provider account or a model call. To check the proxy from your own code, see the [Python SDK guide](guides/python-sdk.md). The remaining steps use your own client. Requests to a provider can incur charges.
 
 ## Configure and start
 
@@ -127,7 +131,7 @@ Check health:
 curl http://127.0.0.1:8766/health
 ```
 
-The expected response includes `{"status": "ok", "version": "1.31.0"}`.
+Look for `"status": "ok"`. Compare the returned `version` with `tokenpak --version`. If they differ, check which environment started the proxy.
 
 ## See your usage and savings
 

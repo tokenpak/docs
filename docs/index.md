@@ -2,7 +2,7 @@
 title: TokenPak
 rung: 1
 audience: Developers evaluating or getting started with TokenPak.
-updated: 2026-12-10
+updated: 2026-12-15
 status: current
 hide:
   - navigation
@@ -84,8 +84,16 @@ operates no cloud relay and requires no application code changes.
 
 ## Quick start
 
+Try the offline demo in a Python environment before connecting a provider.
+
 ```bash
-uv tool install tokenpak                         # or: pip install tokenpak
+python -m pip install tokenpak
+tokenpak demo
+```
+
+[Check the local proxy from Python](guides/python-sdk.md) or run your usual coding agent in a second terminal. Provider requests can incur charges.
+
+```bash
 tokenpak serve --profile balanced --stats-footer # terminal 1
 tokenpak codex                                   # terminal 2 (or: tokenpak claude)
 ```
@@ -112,6 +120,7 @@ tokenpak reroute simulate --history-tokens 80000 --cache expired
 | [Terminal Forecasts](companion-session-forecast.md) | Calibrated session runway in Claude Code and Codex |
 | [Configuration](configuration.md)          | YAML + environment variables (`reroute:`, `spend_guard:`, proxy settings) |
 | [Environment Variables](env-vars.md)       | Complete `TOKENPAK_*` reference |
+| [Python SDK](guides/python-sdk.md) | Read local health, cache activity and handoffs |
 | [CLI Reference](cli-reference.md)          | Verbs, flags, and exit codes |
 | [Architecture](architecture.md)            | Three planes, TIP spine, and proxy-centered design |
 | [Savings](SAVINGS.md)                      | Causal attribution of provider cache hits vs. explicit compaction |
