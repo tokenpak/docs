@@ -5,6 +5,8 @@ repo_name: tokenpak/tokenpak
 site_author: TokenPak Contributors
 docs_dir: docs
 site_dir: site
+hooks:
+  - redirect_guard.py
 theme:
   name: material
   features:
