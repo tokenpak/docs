@@ -11,6 +11,21 @@ hide:
 
 # TokenPak
 
+## Try a failing test
+
+An empty cart returns `None` instead of zero. The useful evidence is a small function, a test and the failure. Forty copies of the same setup message make that evidence harder to find.
+
+[Compare the two logs and see the prompt](QUICKSTART.md#compare-two-test-runs). You can read the example without installing anything or connecting a provider.
+
+For an offline tour of session costs, handoffs and spending limits, use Python 3.10 or later.
+
+```bash
+python -m pip install tokenpak
+tokenpak demo
+```
+
+## Connect your coding agent
+
 **The local TIP control plane for coding agents.**
 
 TokenPak sits locally on `127.0.0.1` between Claude Code, Codex, or your LLM SDK
@@ -83,13 +98,6 @@ operates no cloud relay and requires no application code changes.
 ---
 
 ## Quick start
-
-Try the offline demo in a Python environment before connecting a provider.
-
-```bash
-python -m pip install tokenpak
-tokenpak demo
-```
 
 [Check the local proxy from Python](guides/python-sdk.md) or run your usual coding agent in a second terminal. Provider requests can incur charges.
 
