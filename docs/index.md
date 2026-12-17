@@ -30,7 +30,7 @@ visibility and pre-send economic control over every request.
   before provider send with structured HTTP `402` responses and inline
   `[TIP: allow=once max=$X]` release.
 - **Prompt-Cache Forensics (`tokenpak cache-audit`):** Reads your local SQLite
-  flight recorder (`monitor.db`) to report true prompt-cache hit rates, net
+  request log (`monitor.db`) to report true prompt-cache hit rates, net
   provider cache savings vs. write overhead, median TTFB, and exact cache-invalidation
   root causes (`tools_changed`, `mcp_server_added`, `system_changed`,
   `cache_control_position_changed`).
@@ -39,9 +39,9 @@ visibility and pre-send economic control over every request.
   session and model history, plus split-conformal session runway in the Claude
   Code footer, Codex pane, and `tokenpak status`. Models without enough local
   history honestly show `learning`.
-- **TIP Spine — Portable Knowledge Paks & Lazy `ctx://` Context:** Structured,
+- **TIP Spine — Knowledge Paks & Lazy `ctx://` Context:** Structured,
   local-first TIP-1.x Paks (Handoff Paks, Vault Paks), lazy content-addressed
-  `ctx://` chunks (`tokenpak ica hook`), semantic vault indexing, and optional
+  `ctx://` chunks (`tokenpak context hook`), semantic vault indexing, and optional
   cache-safe compaction tools when you explicitly opt in.
 
 Provider-bound requests travel directly to your configured provider; TokenPak
@@ -64,11 +64,11 @@ operates no cloud relay and requires no application code changes.
   per-request cost/time bands, and walk-forward split-conformal session runway in
   Claude Code, Codex, and `tokenpak status`. See
   [terminal forecasts](companion-session-forecast.md).
-- **Local Flight Recorder & Causal Attribution** — every request recorded locally
+- **Local Request Log & Causal Attribution** — every request recorded locally
   in SQLite with causal attribution that keeps provider cache reuse separate from
   optional explicit compaction. See [Savings](SAVINGS.md) and
   [measurement methodology](measurement-methodology.md).
-- **TIP-1.0 Protocol Contracts & Portable Paks** — canonical headers, metadata
+- **TIP-1.0 Protocol Contracts & Knowledge Paks** — canonical headers, metadata
   fields, capability labels, manifest schemas, Handoff Paks, Vault Paks, and
   conformance checks via `tokenpak doctor --conformance`.
 - **First-Class & SDK Client Support** — first-class Claude Code and Codex
