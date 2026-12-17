@@ -3658,12 +3658,12 @@ Risk flags:
 <p>If you depend on this surface in scripts, treat both new keys as optional and absent-by-default.</p>
 <hr />
 <h2 id="tokenpak-pak-status-the-diagnostic-surface"><code>tokenpak pak status</code> — the diagnostic surface<a class="headerlink" href="#tokenpak-pak-status-the-diagnostic-surface" title="Permanent link">&para;</a></h2>
-<p><code>tokenpak pak status</code> is the always-works diagnostic: it runs whether or not the Pro daemon is installed, and reports MultiPak readiness. JSON mode (<code>--json</code>) mirrors <code>GET /pak/v1/status</code>.</p>
+<p><code>tokenpak pak status</code> is the always-works diagnostic: it runs whether or not the Pro daemon is installed, and reports PakRecall readiness. JSON mode (<code>--json</code>) mirrors <code>GET /pak/v1/status</code>.</p>
 <div class="highlight"><pre><span></span><code>$ tokenpak pak status
-MultiPak Pro Phase 1 status
-───────────────────────────
+PakRecall status
+────────────────
 ✅ Daemon state           : active
-⚠️ multipak.enabled       : false
+⚠️ pak_recall.enabled     : false
 ⚠️ Pak store present      : false
 📦 Vault Paks indexed     : 142
 📦 Promotion candidates   : 7
@@ -3683,13 +3683,13 @@ MultiPak Pro Phase 1 status
 <td><code>tokenpak.licensing.daemon_probe.detect_daemon_state()</code></td>
 </tr>
 <tr>
-<td><code>multipak_enabled</code></td>
-<td>The <code>multipak.enabled</code> config flag (default <code>False</code>)</td>
+<td><code>pak_recall_enabled</code></td>
+<td>The <code>pro.pak_recall.enabled</code> config flag (default <code>False</code>; deprecated <code>multipak_enabled</code> alias also returned)</td>
 <td><code>tokenpak doctor</code> / config loader</td>
 </tr>
 <tr>
 <td><code>pak_store_present</code></td>
-<td>Whether the Pro multipak state directory exists</td>
+<td>Whether the Pro PakRecall state directory exists</td>
 <td>filesystem check</td>
 </tr>
 <tr>
@@ -3711,8 +3711,8 @@ MultiPak Pro Phase 1 status
 <h2 id="verbs-that-are-not-in-this-lane">Verbs that are <strong>not</strong> in this lane<a class="headerlink" href="#verbs-that-are-not-in-this-lane" title="Permanent link">&para;</a></h2>
 <p>Two verbs are mentioned only to be explicitly out of scope:</p>
 <ul>
-<li><strong><code>explain</code></strong> — Phase 1 OSS does not ship a <code>tokenpak pak explain</code> verb. The "explanation" surface is <code>inspect</code> becoming richer as the join tables populate; an <code>explain</code> verb would be a new surface and is not part of this lane.</li>
-<li><strong><code>plan</code> / <code>assemble</code> / <code>validate</code></strong> — these belong to the Pro Phase 3 Context Package builder. Not in the OSS Phase 1 surface, and not added here.</li>
+<li><strong><code>explain</code></strong> — top-level <code>tokenpak pak explain</code> is not shipped separately; use <code>tokenpak pak inspect</code> or <code>tokenpak pak plan explain &lt;pak_id&gt;</code> to inspect recall metadata.</li>
+<li><strong><code>assemble</code> / <code>validate</code></strong> — full ranked package assembly belongs to the Pro Context Package builder; OSS ships read-only <code>tokenpak pak plan [preview|explain|report]</code>.</li>
 </ul>
 <p>The forbidden list is documented alongside the Pak lane in the protocol guide.</p>
 <hr />
