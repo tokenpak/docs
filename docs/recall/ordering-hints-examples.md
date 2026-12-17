@@ -166,7 +166,7 @@ When `anchor_block_position = omit`, the package's `coverage` state typically do
   "included_pak_ids": [
     "vault:project-readme#0aa00",
     "vault:governance-pin#0bb01",
-    "vault:glossary-multipak#0cc02",
+    "vault:glossary-pak-recall#0cc02",
     "vault:current-task-spec#7g8h9i"
   ],
   "ordering_hints": {
@@ -176,7 +176,7 @@ When `anchor_block_position = omit`, the package's `coverage` state typically do
     "cache_sensitive_blocks": [
       "vault:project-readme#0aa00",
       "vault:governance-pin#0bb01",
-      "vault:glossary-multipak#0cc02"
+      "vault:glossary-pak-recall#0cc02"
     ],
     "anchor_block_position": "end"
   }

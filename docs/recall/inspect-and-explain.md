@@ -158,14 +158,14 @@ If you depend on this surface in scripts, treat both new keys as optional and ab
 
 ## `tokenpak pak status` — the diagnostic surface
 
-`tokenpak pak status` is the always-works diagnostic: it runs whether or not the Pro daemon is installed, and reports MultiPak readiness. JSON mode (`--json`) mirrors `GET /pak/v1/status`.
+`tokenpak pak status` is the always-works diagnostic: it runs whether or not the Pro daemon is installed, and reports PakRecall readiness. JSON mode (`--json`) mirrors `GET /pak/v1/status`.
 
 ```text
 $ tokenpak pak status
-MultiPak Pro Phase 1 status
-───────────────────────────
+PakRecall status
+────────────────
 ✅ Daemon state           : active
-⚠️ multipak.enabled       : false
+⚠️ pak_recall.enabled     : false
 ⚠️ Pak store present      : false
 📦 Vault Paks indexed     : 142
 📦 Promotion candidates   : 7
@@ -174,8 +174,8 @@ MultiPak Pro Phase 1 status
 | Field | What it says | Where it comes from |
 |---|---|---|
 | `daemon_state` | `active`, `degraded`, or `unavailable` | `tokenpak.licensing.daemon_probe.detect_daemon_state()` |
-| `multipak_enabled` | The `multipak.enabled` config flag (default `False`) | `tokenpak doctor` / config loader |
-| `pak_store_present` | Whether the Pro multipak state directory exists | filesystem check |
+| `pak_recall_enabled` | The `pro.pak_recall.enabled` config flag (default `False`; deprecated `multipak_enabled` alias also returned) | `tokenpak doctor` / config loader |
+| `pak_store_present` | Whether the Pro PakRecall state directory exists | filesystem check |
 | `vault_paks_indexed` | How many vault blocks the bridge currently has indexed | vault bridge |
 | `promotion_candidates` | How many journal entries are flagged as Pak promotion candidates | `companion.journal.pak_aware` |
 
@@ -191,8 +191,8 @@ Exit code is always `0` — status is informational, not pass/fail.
 
 Two verbs are mentioned only to be explicitly out of scope:
 
-- **`explain`** — Phase 1 OSS does not ship a `tokenpak pak explain` verb. The "explanation" surface is `inspect` becoming richer as the join tables populate; an `explain` verb would be a new surface and is not part of this lane.
-- **`plan` / `assemble` / `validate`** — these belong to the Pro Phase 3 Context Package builder. Not in the OSS Phase 1 surface, and not added here.
+- **`explain`** — top-level `tokenpak pak explain` is not shipped separately; use `tokenpak pak inspect` or `tokenpak pak plan explain <pak_id>` to inspect recall metadata.
+- **`assemble` / `validate`** — full ranked package assembly belongs to the Pro Context Package builder; OSS ships read-only `tokenpak pak plan [preview|explain|report]`.
 
 The forbidden list is documented alongside the Pak lane in the protocol guide.
 
