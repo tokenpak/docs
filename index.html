@@ -3295,7 +3295,7 @@ visibility and pre-send economic control over every request.</p>
   before provider send with structured HTTP <code>402</code> responses and inline
   <code>[TIP: allow=once max=$X]</code> release.</li>
 <li><strong>Prompt-Cache Forensics (<code>tokenpak cache-audit</code>):</strong> Reads your local SQLite
-  flight recorder (<code>monitor.db</code>) to report true prompt-cache hit rates, net
+  request log (<code>monitor.db</code>) to report true prompt-cache hit rates, net
   provider cache savings vs. write overhead, median TTFB, and exact cache-invalidation
   root causes (<code>tools_changed</code>, <code>mcp_server_added</code>, <code>system_changed</code>,
   <code>cache_control_position_changed</code>).</li>
@@ -3304,9 +3304,9 @@ visibility and pre-send economic control over every request.</p>
   session and model history, plus split-conformal session runway in the Claude
   Code footer, Codex pane, and <code>tokenpak status</code>. Models without enough local
   history honestly show <code>learning</code>.</li>
-<li><strong>TIP Spine — Portable Knowledge Paks &amp; Lazy <code>ctx://</code> Context:</strong> Structured,
+<li><strong>TIP Spine — Knowledge Paks &amp; Lazy <code>ctx://</code> Context:</strong> Structured,
   local-first TIP-1.x Paks (Handoff Paks, Vault Paks), lazy content-addressed
-  <code>ctx://</code> chunks (<code>tokenpak ica hook</code>), semantic vault indexing, and optional
+  <code>ctx://</code> chunks (<code>tokenpak context hook</code>), semantic vault indexing, and optional
   cache-safe compaction tools when you explicitly opt in.</li>
 </ul>
 <p>Provider-bound requests travel directly to your configured provider; TokenPak
@@ -3327,11 +3327,11 @@ operates no cloud relay and requires no application code changes.</p>
   per-request cost/time bands, and walk-forward split-conformal session runway in
   Claude Code, Codex, and <code>tokenpak status</code>. See
   <a href="companion-session-forecast/">terminal forecasts</a>.</li>
-<li><strong>Local Flight Recorder &amp; Causal Attribution</strong> — every request recorded locally
+<li><strong>Local Request Log &amp; Causal Attribution</strong> — every request recorded locally
   in SQLite with causal attribution that keeps provider cache reuse separate from
   optional explicit compaction. See <a href="SAVINGS/">Savings</a> and
   <a href="measurement-methodology/">measurement methodology</a>.</li>
-<li><strong>TIP-1.0 Protocol Contracts &amp; Portable Paks</strong> — canonical headers, metadata
+<li><strong>TIP-1.0 Protocol Contracts &amp; Knowledge Paks</strong> — canonical headers, metadata
   fields, capability labels, manifest schemas, Handoff Paks, Vault Paks, and
   conformance checks via <code>tokenpak doctor --conformance</code>.</li>
 <li><strong>First-Class &amp; SDK Client Support</strong> — first-class Claude Code and Codex
