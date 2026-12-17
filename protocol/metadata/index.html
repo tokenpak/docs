@@ -3195,7 +3195,7 @@ call without re-parsing headers.</p>
 <li><strong>Machine-readable source of truth:</strong> <a href="https://docs.tokenpak.ai/schemas/tip/metadata-v1.json"><code>metadata-v1.json</code></a></li>
 </ul>
 <p>The schema is <strong>closed</strong> (<code>additionalProperties: false</code>): every top-level field
-below is defined by TIP-1.0. Component-specific data goes under the namespaced
+below is defined by TPK-1.0. Component-specific data goes under the namespaced
 <code>ext</code> object, never as a new top-level key.</p>
 <h2 id="fields">Fields<a class="headerlink" href="#fields" title="Permanent link">&para;</a></h2>
 <table>
@@ -3262,7 +3262,7 @@ counterpart — <code>request_id</code> with <code>X-TokenPak-Request-Id</code>,
 behalf of Claude Code:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;request_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TIP-1.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TPK-1.0&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tip-proxy&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;provider&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;anthropic&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;claude-opus-4-7&quot;</span><span class="p">,</span>
@@ -3280,7 +3280,7 @@ endpoint the component does not recognize), report <code>unknown</code> rather t
 inferring a brand:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;request_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TIP-1.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TPK-1.0&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tip-proxy&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;provider&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unknown&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;client&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;custom-sdk&quot;</span>
@@ -3291,7 +3291,7 @@ inferring a brand:</p>
 it cannot collide with a future core field:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;request_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TIP-1.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TPK-1.0&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tip-adapter&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;ext&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;acme&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>

@@ -3438,7 +3438,7 @@
 
 
 <h1 id="pak-reason-codes">Pak Reason Codes<a class="headerlink" href="#pak-reason-codes" title="Permanent link">&para;</a></h1>
-<p>The <code>pak_reason_codes</code> table on a TokenPak recall store carries the <strong>why</strong> behind every Pak that a recall pipeline considers — selected, deferred, or excluded. The 28 codes catalogued below are the closed registry shipped with TIP-1.0 (<code>pak-reason-codes-v1</code>).</p>
+<p>The <code>pak_reason_codes</code> table on a TokenPak recall store carries the <strong>why</strong> behind every Pak that a recall pipeline considers — selected, deferred, or excluded. The 28 codes catalogued below are the closed registry shipped with TPK-1.0 (<code>pak-reason-codes-v1</code>).</p>
 <p>In OSS, these codes are an <strong>observability tag set</strong>. The Pak is selected (or rejected) by the caller's own logic; the reason rows let humans, dashboards, and audit trails see why each decision was made. Scoring against these codes — turning them into an actual ranker — is Pro daemon behaviour.</p>
 <ul>
 <li><strong>Machine-readable source of truth:</strong> <a href="https://docs.tokenpak.ai/schemas/tip/pak-reason-codes-v1.json"><code>pak-reason-codes-v1.json</code></a> on the registry.</li>

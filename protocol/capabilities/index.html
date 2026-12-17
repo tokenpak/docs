@@ -3263,7 +3263,7 @@ header; peers use them to decide whether a connection can proceed (see
 <h2 id="label-format">Label format<a class="headerlink" href="#label-format" title="Permanent link">&para;</a></h2>
 <p>Every label matches <code>^(tip|ext)\.[a-z0-9._-]+$</code>:</p>
 <ul>
-<li><strong><code>tip.&lt;name&gt;</code></strong> — reserved by TIP-1.0. The catalog of recognized <code>tip.*</code>
+<li><strong><code>tip.&lt;name&gt;</code></strong> — reserved by TPK-1.0. The catalog of recognized <code>tip.*</code>
   labels is defined by the schema; a component publishes a subset of them.</li>
 <li><strong><code>ext.&lt;namespace&gt;.&lt;name&gt;</code></strong> — an extension label owned by an implementer.
   Namespace it so it cannot collide with a TIP-reserved label or another
@@ -3316,7 +3316,7 @@ unless noted.</p>
 <tbody>
 <tr>
 <td><code>tip.compression.v1</code></td>
-<td>Runs TIP-1.0 context compression before dispatch, reducing tokens without changing semantic content.</td>
+<td>Runs TPK-1.0 context compression before dispatch, reducing tokens without changing semantic content.</td>
 </tr>
 <tr>
 <td><code>tip.byte-preserved-passthrough</code></td>
@@ -3440,11 +3440,11 @@ unless noted.</p>
 <h2 id="worked-example-a-capability-document">Worked example — a capability document<a class="headerlink" href="#worked-example-a-capability-document" title="Permanent link">&para;</a></h2>
 <p>A proxy publishing the subset of <code>tip.*</code> labels it actually implements:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TIP-1.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TPK-1.0&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;labels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tip.compression.v1&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Runs TIP-1.0 context compression before dispatch.&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Runs TPK-1.0 context compression before dispatch.&quot;</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">&quot;class&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;profile-specific&quot;</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">&quot;profiles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tip-proxy&quot;</span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>

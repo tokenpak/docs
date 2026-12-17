@@ -1721,10 +1721,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#automatic-session-reroute-tip-handoff-paks" class="md-nav__link">
+  <a href="#automatic-session-reroute-tpk-handoff-paks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Automatic Session Reroute &amp; TIP Handoff Paks
+        Automatic Session Reroute &amp; TPK Handoff Paks
       
     </span>
   </a>
@@ -3292,10 +3292,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#automatic-session-reroute-tip-handoff-paks" class="md-nav__link">
+  <a href="#automatic-session-reroute-tpk-handoff-paks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Automatic Session Reroute &amp; TIP Handoff Paks
+        Automatic Session Reroute &amp; TPK Handoff Paks
       
     </span>
   </a>
@@ -3389,13 +3389,13 @@
 <td><strong>Session Control</strong></td>
 <td>Automatic Session Reroute (<code>tokenpak reroute</code>)</td>
 <td>✅</td>
-<td>Continue-vs-cold-start break-even forecasting, expired-cache TTL rewrite detection, topic-drift detection, TIP Handoff Paks, <code>advise</code> headers &amp; <code>enforce</code> HTTP 402 mode</td>
+<td>Continue-vs-cold-start break-even forecasting, expired-cache TTL rewrite detection, topic-drift detection, TPK Handoff Paks, <code>advise</code> headers &amp; <code>enforce</code> HTTP 402 mode</td>
 </tr>
 <tr>
 <td></td>
-<td>Pre-Send Spend Guard</td>
+<td>Pre-Send TokenPakGuard</td>
 <td>✅</td>
-<td>Pre-send circuit breaker with context-window protection on by default, opt-in per-request &amp; rolling session dollar caps, and inline <code>[TIP: allow=once max=$X]</code> release</td>
+<td>Pre-send circuit breaker with context-window protection on by default, opt-in per-request &amp; rolling session dollar caps, and inline <code>[TPK: allow=once max=$X]</code> release</td>
 </tr>
 <tr>
 <td><strong>Cache &amp; Forecasting</strong></td>
@@ -3410,10 +3410,10 @@
 <td>Empirical-Bayes p50/p90 output/cost/TTFB/duration bands (<code>/v1/messages/forecast</code>) + split-conformal session runway in Claude Code, Codex, and <code>tokenpak status</code></td>
 </tr>
 <tr>
-<td><strong>TIP Spine</strong></td>
+<td><strong>TokenPak Protocol (TPK)</strong></td>
 <td>Knowledge Paks (<code>tokenpak pak</code>)</td>
 <td>✅</td>
-<td>Local-first TIP-1.x Paks (Handoff, Vault, Recall, Decision), JSON schemas, and conformance checks (<code>tokenpak doctor --conformance</code>)</td>
+<td>Local-first TPK-1.x Paks (Handoff, Vault, Recall, Decision), JSON schemas, and conformance checks (<code>tokenpak doctor --conformance</code>)</td>
 </tr>
 <tr>
 <td></td>
@@ -3496,13 +3496,13 @@ tokenpak<span class="w"> </span>serve<span class="w"> </span>--profile<span clas
     <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;Hello&quot;</span><span class="p">}],</span>
 <span class="p">)</span>
 </code></pre></div>
-<h3 id="automatic-session-reroute-tip-handoff-paks">Automatic Session Reroute &amp; TIP Handoff Paks<a class="headerlink" href="#automatic-session-reroute-tip-handoff-paks" title="Permanent link">&para;</a></h3>
-<p>TokenPak evaluates continue-vs-cold-start economics on every request (<code>advise</code> mode by default, or <code>enforce</code> mode with HTTP <code>402</code> and <code>[TIP: reroute=skip]</code>), and exposes both a CLI and a local HTTP endpoint (<code>POST /v1/messages/reroute</code>). See the <a href="../reroute/">Session Reroute guide</a>.</p>
+<h3 id="automatic-session-reroute-tpk-handoff-paks">Automatic Session Reroute &amp; TPK Handoff Paks<a class="headerlink" href="#automatic-session-reroute-tpk-handoff-paks" title="Permanent link">&para;</a></h3>
+<p>TokenPak evaluates continue-vs-cold-start economics on every request (<code>advise</code> mode by default, or <code>enforce</code> mode with HTTP <code>402</code> and <code>[TPK: reroute=skip]</code>), and exposes both a CLI and a local HTTP endpoint (<code>POST /v1/messages/reroute</code>). See the <a href="../reroute/">Session Reroute guide</a>.</p>
 <h3 id="prompt-cache-forensics-calibrated-forecasting">Prompt-Cache Forensics &amp; Calibrated Forecasting<a class="headerlink" href="#prompt-cache-forensics-calibrated-forecasting" title="Permanent link">&para;</a></h3>
 <p>Inspect cache health and per-request telemetry locally with zero provider calls:</p>
 <div class="highlight"><pre><span></span><code>tokenpak<span class="w"> </span>cache-audit<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span><span class="w">          </span><span class="c1"># hit rates, net cache savings, invalidation causes</span>
 tokenpak<span class="w"> </span>reroute<span class="w"> </span>status<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span><span class="w">       </span><span class="c1"># active config + saveable session reroutes</span>
-tokenpak<span class="w"> </span>status<span class="w">                          </span><span class="c1"># proxy health, Spend Guard, session runway</span>
+tokenpak<span class="w"> </span>status<span class="w">                          </span><span class="c1"># proxy health, TokenPakGuard, session runway</span>
 tokenpak<span class="w"> </span>savings<span class="w">                         </span><span class="c1"># causal savings ledger</span>
 </code></pre></div>
 <h3 id="optional-explicit-compaction">Optional Explicit Compaction<a class="headerlink" href="#optional-explicit-compaction" title="Permanent link">&para;</a></h3>
@@ -3519,7 +3519,7 @@ tokenpak<span class="w"> </span>savings<span class="w">                         
 <span class="w">  </span><span class="nt">horizon_turns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
 <span class="w">  </span><span class="nt">drift_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.72</span>
 
-<span class="nt">spend_guard</span><span class="p">:</span>
+<span class="nt">tokenpak_guard</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">default_context_window_percent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">90</span>
 <span class="w">  </span><span class="nt">block_cost_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w">      </span><span class="c1"># set &gt; 0 to enforce per-request dollar cap</span>

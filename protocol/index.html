@@ -23,7 +23,7 @@
     
     
       
-        <title>TIP-1.0 — TokenPak Integrity Protocol - TokenPak</title>
+        <title>TPK-1.0 — TokenPak Protocol - TokenPak</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tip-10-tokenpak-integrity-protocol" class="md-skip">
+        <a href="#tpk-10-tokenpak-protocol" class="md-skip">
           Skip to content
         </a>
       
@@ -103,7 +103,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              TIP-1.0 — TokenPak Integrity Protocol
+              TPK-1.0 — TokenPak Protocol
             
           </span>
         </div>
@@ -3106,10 +3106,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-tip-10-covers" class="md-nav__link">
+  <a href="#what-tpk-10-covers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What TIP-1.0 covers
+        What TPK-1.0 covers
       
     </span>
   </a>
@@ -3180,19 +3180,19 @@
   
 
 
-<h1 id="tip-10-tokenpak-integrity-protocol">TIP-1.0 — TokenPak Integrity Protocol<a class="headerlink" href="#tip-10-tokenpak-integrity-protocol" title="Permanent link">&para;</a></h1>
-<p><strong>TIP-1.0</strong> is the contract a component implements to interoperate with TokenPak.
+<h1 id="tpk-10-tokenpak-protocol">TPK-1.0 — TokenPak Protocol<a class="headerlink" href="#tpk-10-tokenpak-protocol" title="Permanent link">&para;</a></h1>
+<p><strong>TPK-1.0</strong> is the contract a component implements to interoperate with TokenPak.
 If you are building an adapter, a plugin, an alternate proxy, a dashboard, or any
 tool that sits on the same wire as TokenPak, this section is the normative
 reference for the headers, metadata, manifests, capabilities, telemetry, and
 error shapes you are expected to produce and consume.</p>
 <blockquote>
 <p><strong>You do not need this section to <em>use</em> TokenPak.</strong> <code>pip install tokenpak</code> and
-you are done. TIP-1.0 is for <strong>implementers</strong> — third-party integration
+you are done. TPK-1.0 is for <strong>implementers</strong> — third-party integration
 authors and CI tooling — not end users.</p>
 </blockquote>
-<h2 id="what-tip-10-covers">What TIP-1.0 covers<a class="headerlink" href="#what-tip-10-covers" title="Permanent link">&para;</a></h2>
-<p>TIP-1.0 is a small, stable surface. It standardizes:</p>
+<h2 id="what-tpk-10-covers">What TPK-1.0 covers<a class="headerlink" href="#what-tpk-10-covers" title="Permanent link">&para;</a></h2>
+<p>TPK-1.0 is a small, stable surface. It standardizes:</p>
 <ul>
 <li><strong>Wire headers</strong> — the <code>X-TokenPak-*</code> headers carried on data-plane requests
   and responses. See <a href="wire-headers/">Wire headers</a>.</li>
@@ -3214,7 +3214,7 @@ informational metadata; they never alter the bytes of the underlying provider
 request. A TIP-aware component on a passthrough path preserves the request body
 byte-for-byte.</p>
 <h2 id="the-canonical-schemas">The canonical schemas<a class="headerlink" href="#the-canonical-schemas" title="Permanent link">&para;</a></h2>
-<p>Every shape in TIP-1.0 has a machine-readable JSON Schema published on the
+<p>Every shape in TPK-1.0 has a machine-readable JSON Schema published on the
 registry. These <code>$id</code> URLs are the authoritative source of truth — this prose
 describes them, but the schema files define them.</p>
 <table>
@@ -3340,7 +3340,7 @@ component's manifest.</p>
    conformant.</li>
 </ol>
 <h2 id="reading-order">Reading order<a class="headerlink" href="#reading-order" title="Permanent link">&para;</a></h2>
-<p>If you are implementing TIP-1.0 for the first time, read in this order:</p>
+<p>If you are implementing TPK-1.0 for the first time, read in this order:</p>
 <ol>
 <li><a href="versioning/">Versioning &amp; compatibility</a> — how you declare what you speak.</li>
 <li><a href="capabilities/">Capabilities</a> — how you declare what you do.</li>

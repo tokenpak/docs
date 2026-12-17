@@ -3414,7 +3414,7 @@
 <p>The full TIP context-package schema is published at <a href="https://docs.tokenpak.ai/schemas/tip/context-package-v1.json"><code>https://docs.tokenpak.ai/schemas/tip/context-package-v1.json</code></a>.</p>
 <hr />
 <h2 id="the-byte-shape-invariant">The byte-shape invariant<a class="headerlink" href="#the-byte-shape-invariant" title="Permanent link">&para;</a></h2>
-<p><code>ordering_hints</code> is additive within TIP-1.x. The receiver-side contract is:</p>
+<p><code>ordering_hints</code> is additive within TPK-1.x. The receiver-side contract is:</p>
 <div class="admonition note">
 <p class="admonition-title">Ignorant receivers produce a valid package</p>
 <p>A receiver that does not recognise <code>ordering_hints</code> ignores the field and produces a <strong>valid</strong> (just unoptimised) package. The receiver's behaviour is identical to the pre-addendum behaviour.</p>
@@ -3467,7 +3467,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>anchor_block_position</code> is a closed enum within TIP-1.x — receivers reading an unknown value raise <code>ValueError</code>. The field set itself is additive (new optional fields may be added in a future TIP-1.x minor), but the enum admits no surprise values.</p>
+<p><code>anchor_block_position</code> is a closed enum within TPK-1.x — receivers reading an unknown value raise <code>ValueError</code>. The field set itself is additive (new optional fields may be added in a future TPK-1.x minor), but the enum admits no surprise values.</p>
 <hr />
 <h2 id="example-1-all-defaults-cache-aware-anchors-at-end">Example 1 — All defaults (cache-aware, anchors at end)<a class="headerlink" href="#example-1-all-defaults-cache-aware-anchors-at-end" title="Permanent link">&para;</a></h2>
 <p>The most common manifest. Stable / reusable Paks first, task delta after, output requirements near the end, anchor snippets appended after the main Pak content.</p>

@@ -3261,7 +3261,7 @@ negotiate against. There are four manifest schemas, one per component kind.</p>
 <tbody>
 <tr>
 <td><code>tip_version</code></td>
-<td>TIP version the manifest targets (<code>TIP-1.0</code>).</td>
+<td>TIP version the manifest targets (<code>TPK-1.0</code>).</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -3322,7 +3322,7 @@ whether the companion attaches. The required <code>client.mode</code> field is o
 </table>
 <h3 id="worked-example-client-profile">Worked example — client profile<a class="headerlink" href="#worked-example-client-profile" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TIP-1.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TPK-1.0&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;claude-code&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Claude Code&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
@@ -3332,7 +3332,7 @@ whether the companion attaches. The required <code>client.mode</code> field is o
 <span class="w">    </span><span class="s2">&quot;tip.companion.session-journal&quot;</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">&quot;compatibility&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;tip_version_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&gt;=TIP-1.0,&lt;TIP-2.0&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;tip_version_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&gt;=TPK-1.0,&lt;TIP-2.0&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;requires_profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tip-proxy&quot;</span><span class="p">]</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">&quot;client&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -3388,14 +3388,14 @@ whether the companion attaches. The required <code>client.mode</code> field is o
 </table>
 <h3 id="worked-example-provider-profile">Worked example — provider profile<a class="headerlink" href="#worked-example-provider-profile" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TIP-1.0&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;tip_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TPK-1.0&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;anthropic&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Anthropic&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;provider-profile&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;capabilities&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
 <span class="w">  </span><span class="nt">&quot;compatibility&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;tip_version_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&gt;=TIP-1.0,&lt;TIP-2.0&quot;</span>
+<span class="w">    </span><span class="nt">&quot;tip_version_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&gt;=TPK-1.0,&lt;TIP-2.0&quot;</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">&quot;provider&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;anthropic&quot;</span><span class="p">,</span>

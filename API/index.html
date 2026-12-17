@@ -3558,7 +3558,7 @@ tokenpak<span class="w"> </span>serve
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
 </code></pre></div>
-<p>The proxy evaluates configured Spend Guard limits, records the request, and forwards it to the upstream provider. The default proxy preserves conversation turns; explicit compression operations can reduce eligible content.</p>
+<p>The proxy evaluates configured TokenPakGuard limits, records the request, and forwards it to the upstream provider. The default proxy preserves conversation turns; explicit compression operations can reduce eligible content.</p>
 <hr />
 <h2 id="sdk-adapters">SDK Adapters<a class="headerlink" href="#sdk-adapters" title="Permanent link">&para;</a></h2>
 <p>The <code>tokenpak.sdk</code> adapter layer provides a thin, uniform wrapper around the proxy for callers that prefer a plain-dict request/response interface. All adapters share the <code>TokenPakAdapter</code> base contract:</p>

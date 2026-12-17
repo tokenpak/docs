@@ -5325,7 +5325,7 @@ SDK adapters, or CLI. It covers the v1.31.0 surface described below.</p>
 </ol>
 <hr />
 <h2 id="proxy-http-api">Proxy HTTP API<a class="headerlink" href="#proxy-http-api" title="Permanent link">&para;</a></h2>
-<p>The TokenPak proxy runs on <code>localhost:8766</code> by default. It accepts standard HTTP requests, evaluates configured Spend Guard limits, records the request, and forwards it to the upstream provider. The default proxy preserves conversation turns; explicit compression operations can reduce eligible content.</p>
+<p>The TokenPak proxy runs on <code>localhost:8766</code> by default. It accepts standard HTTP requests, evaluates configured TokenPakGuard limits, records the request, and forwards it to the upstream provider. The default proxy preserves conversation turns; explicit compression operations can reduce eligible content.</p>
 <h3 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">&para;</a></h3>
 <p>TokenPak allows unauthenticated requests from localhost. A non-localhost bind
 is explicit: set <code>TOKENPAK_BIND_ADDRESS</code> and configure

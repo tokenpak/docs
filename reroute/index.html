@@ -27,7 +27,7 @@
     
     
       
-        <title>TIP Session Reroute - TokenPak</title>
+        <title>TokenPak Session Reroute - TokenPak</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tip-session-reroute" class="md-skip">
+        <a href="#tokenpak-session-reroute" class="md-skip">
           Skip to content
         </a>
       
@@ -107,7 +107,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              TIP Session Reroute
+              TokenPak Session Reroute
             
           </span>
         </div>
@@ -3356,11 +3356,11 @@
   
 
 
-<h1 id="tip-session-reroute">TIP Session Reroute<a class="headerlink" href="#tip-session-reroute" title="Permanent link">&para;</a></h1>
-<p><strong>TIP Session Reroute</strong> is TokenPak's automatic continue-vs-cold-start advisor
+<h1 id="tokenpak-session-reroute">TokenPak Session Reroute<a class="headerlink" href="#tokenpak-session-reroute" title="Permanent link">&para;</a></h1>
+<p><strong>TokenPak Session Reroute</strong> is TokenPak's automatic continue-vs-cold-start advisor
 and pre-send circuit breaker. On every coding-agent turn, it calculates whether
 continuing the current session (with a warm, expired, or cold prompt cache)
-beats cold-starting a fresh session seeded with a compact <strong>TIP Handoff Pak</strong>.</p>
+beats cold-starting a fresh session seeded with a compact <strong>TPK Handoff Pak</strong>.</p>
 <hr />
 <h2 id="why-continuing-a-cached-session-is-not-always-cheaper">Why continuing a cached session is not always cheaper<a class="headerlink" href="#why-continuing-a-cached-session-is-not-always-cheaper" title="Permanent link">&para;</a></h2>
 <p>Provider prompt caching cuts repeated prefix read costs by up to 90%, so
@@ -3391,11 +3391,11 @@ continuing a warm thread often wins on short on-topic follow-ups. Continuing
 <tbody>
 <tr>
 <td><code>advise</code> <em>(default)</em></td>
-<td>Evaluates every proxied request locally with zero upstream calls, attaches <code>X-TokenPak-Reroute*</code> response headers, and writes a TIP-1.x Handoff Pak when cold-starting wins. Never blocks traffic.</td>
+<td>Evaluates every proxied request locally with zero upstream calls, attaches <code>X-TokenPak-Reroute*</code> response headers, and writes a TPK-1.x Handoff Pak when cold-starting wins. Never blocks traffic.</td>
 </tr>
 <tr>
 <td><code>enforce</code></td>
-<td>Pauses before provider send with HTTP <code>402</code> (<code>error.type = "tokenpak_reroute_recommended"</code>) carrying exact cost curves, break-even turns, and a ready-to-paste <code>seed_prompt</code>. Prepend <code>[TIP: reroute=skip]</code> or <code>[TIP: allow=once]</code> to continue the current session anyway.</td>
+<td>Pauses before provider send with HTTP <code>402</code> (<code>error.type = "tokenpak_reroute_recommended"</code>) carrying exact cost curves, break-even turns, and a ready-to-paste <code>seed_prompt</code>. Prepend <code>[TPK: reroute=skip]</code> or <code>[TPK: allow=once]</code> to continue the current session anyway.</td>
 </tr>
 <tr>
 <td><code>off</code></td>
@@ -3415,7 +3415,7 @@ continuing a warm thread often wins on short on-topic follow-ups. Continuing
 <span class="w">  </span><span class="nt">min_savings_pct</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15.0</span><span class="w">        </span><span class="c1"># minimum % savings over horizon</span>
 <span class="w">  </span><span class="nt">drift_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.72</span><span class="w">        </span><span class="c1"># topic-pivot score threshold (0.0–1.0)</span>
 <span class="w">  </span><span class="nt">cache_ttl_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span><span class="w">       </span><span class="c1"># ephemeral prompt-cache TTL window</span>
-<span class="w">  </span><span class="nt">write_handoff_pak</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">      </span><span class="c1"># save TIP-1.x Handoff Paks under &lt;home&gt;/paks/handoffs/</span>
+<span class="w">  </span><span class="nt">write_handoff_pak</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">      </span><span class="c1"># save TPK-1.x Handoff Paks under &lt;home&gt;/paks/handoffs/</span>
 </code></pre></div>
 <p>Environment variable overrides:</p>
 <ul>
@@ -3438,10 +3438,10 @@ tokenpak<span class="w"> </span>reroute<span class="w"> </span>status<span class
 tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">80000</span><span class="w"> </span>--cache<span class="w"> </span>expired
 tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">95000</span><span class="w"> </span>--cache<span class="w"> </span>warm<span class="w"> </span>--drift<span class="w"> </span><span class="m">0</span>.85
 
-<span class="c1"># Evaluate a live session or request JSON and display the TIP Handoff Pak</span>
+<span class="c1"># Evaluate a live session or request JSON and display the TPK Handoff Pak</span>
 tokenpak<span class="w"> </span>reroute<span class="w"> </span>check<span class="w"> </span>--request-json<span class="w"> </span>request.json<span class="w"> </span>--pack
 
-<span class="c1"># Generate and save a validated TIP-1.x Handoff Pak (.pak.json)</span>
+<span class="c1"># Generate and save a validated TPK-1.x Handoff Pak (.pak.json)</span>
 tokenpak<span class="w"> </span>reroute<span class="w"> </span>pack<span class="w"> </span>--request-json<span class="w"> </span>request.json<span class="w"> </span>--out<span class="w"> </span>handoff.pak.json
 </code></pre></div>
 <hr />
@@ -3466,13 +3466,13 @@ tokenpak<span class="w"> </span>reroute<span class="w"> </span>pack<span class="
 <li><code>X-TokenPak-Reroute-Drift</code>: <code>on_topic</code> | <code>partial_shift</code> | <code>topic_pivot</code></li>
 <li><code>X-TokenPak-Reroute-Savings-USD</code>: projected net USD savings over the horizon</li>
 <li><code>X-TokenPak-Reroute-Break-Even-Turns</code>: first turn where cold-starting beats continuing</li>
-<li><code>X-TokenPak-Reroute-Handoff-Pak</code>: local path to the generated TIP Handoff Pak (when written)</li>
+<li><code>X-TokenPak-Reroute-Handoff-Pak</code>: local path to the generated TPK Handoff Pak (when written)</li>
 </ul>
 <h3 id="inline-bypass-in-enforce-mode">Inline bypass in <code>enforce</code> mode<a class="headerlink" href="#inline-bypass-in-enforce-mode" title="Permanent link">&para;</a></h3>
 <p>When <code>reroute.mode: enforce</code> pauses a request with HTTP <code>402</code>, either start a
 fresh session using the returned <code>seed_prompt</code>, or prepend
-<code>[TIP: reroute=skip]</code> (or <code>[TIP: allow=once]</code>) to continue the current session.
-TokenPak strips the <code>[TIP: ...]</code> prefix before forwarding upstream.</p>
+<code>[TPK: reroute=skip]</code> (or <code>[TPK: allow=once]</code>) to continue the current session.
+TokenPak strips the <code>[TPK: ...]</code> prefix before forwarding upstream.</p>
 
 
 

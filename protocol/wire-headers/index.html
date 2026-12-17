@@ -3194,7 +3194,7 @@
 <h1 id="wire-headers-x-tokenpak-">Wire headers (<code>X-TokenPak-*</code>)<a class="headerlink" href="#wire-headers-x-tokenpak-" title="Permanent link">&para;</a></h1>
 <div class="admonition warning">
 <p class="admonition-title">Not yet implemented in the reference proxy</p>
-<p>This page specifies the TIP-1.0 wire-header contract as designed and reserved
+<p>This page specifies the TPK-1.0 wire-header contract as designed and reserved
 in the registry schema. <strong>The reference proxy does not currently emit or read
 any of these <code>X-TokenPak-*</code> headers.</strong> They are not live on the wire today —
 do not build an integration against this page expecting them to show up in
@@ -3202,7 +3202,7 @@ real requests or responses. Treat everything below (including the worked
 examples) as the specified target contract, not a description of current
 proxy behavior.</p>
 </div>
-<p>TIP-1.0 defines a family of <code>X-TokenPak-*</code> headers carried on data-plane requests
+<p>TPK-1.0 defines a family of <code>X-TokenPak-*</code> headers carried on data-plane requests
 and responses. They are <strong>informational metadata</strong>: they describe what a TIP
 component did with a request, but they never alter the request body. A component
 on a passthrough path preserves the underlying provider request byte-for-byte and
@@ -3211,7 +3211,7 @@ attaches these headers alongside it.</p>
 <li><strong>Machine-readable source of truth:</strong> <a href="https://docs.tokenpak.ai/schemas/tip/headers-v1.json"><code>headers-v1.json</code></a></li>
 </ul>
 <p>The schema sets <code>additionalProperties: true</code> — a component may carry its own
-headers, but the names below are reserved by TIP-1.0 and carry the meanings
+headers, but the names below are reserved by TPK-1.0 and carry the meanings
 documented here.</p>
 <h2 id="core-headers">Core headers<a class="headerlink" href="#core-headers" title="Permanent link">&para;</a></h2>
 <table>
@@ -3228,7 +3228,7 @@ documented here.</p>
 <td><code>X-TokenPak-TIP-Version</code></td>
 <td><code>TIP-&lt;n&gt;.&lt;n&gt;</code></td>
 <td>request + response</td>
-<td>TIP version the emitter is using (e.g. <code>TIP-1.0</code>). <strong>Required on every TIP-aware request and response.</strong></td>
+<td>TIP version the emitter is using (e.g. <code>TPK-1.0</code>). <strong>Required on every TIP-aware request and response.</strong></td>
 </tr>
 <tr>
 <td><code>X-TokenPak-Profile</code></td>
@@ -3337,7 +3337,7 @@ application of the capability-negotiation rule in
 because the downstream adapter opted in:</p>
 <div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/messages</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Host</span><span class="o">:</span> <span class="l">api.anthropic.com</span>
-<span class="na">X-TokenPak-TIP-Version</span><span class="o">:</span> <span class="l">TIP-1.0</span>
+<span class="na">X-TokenPak-TIP-Version</span><span class="o">:</span> <span class="l">TPK-1.0</span>
 <span class="na">X-TokenPak-Profile</span><span class="o">:</span> <span class="l">tip-proxy</span>
 <span class="na">X-TokenPak-Capability</span><span class="o">:</span> <span class="l">tip.compression.v1,tip.byte-preserved-passthrough</span>
 <span class="na">X-TokenPak-Request-Id</span><span class="o">:</span> <span class="l">018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2</span>
@@ -3350,7 +3350,7 @@ because the downstream adapter opted in:</p>
 <p>The matching response, echoing the request id and reporting an attributed cache
 hit plus compression savings:</p>
 <div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
-<span class="na">X-TokenPak-TIP-Version</span><span class="o">:</span> <span class="l">TIP-1.0</span>
+<span class="na">X-TokenPak-TIP-Version</span><span class="o">:</span> <span class="l">TPK-1.0</span>
 <span class="na">X-TokenPak-Profile</span><span class="o">:</span> <span class="l">tip-proxy</span>
 <span class="na">X-TokenPak-Request-Id</span><span class="o">:</span> <span class="l">018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2</span>
 <span class="na">X-TokenPak-Cache-Origin</span><span class="o">:</span> <span class="l">proxy</span>
