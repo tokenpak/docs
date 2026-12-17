@@ -1,6 +1,6 @@
 # Pak Reason Codes
 
-The `pak_reason_codes` table on a TokenPak recall store carries the **why** behind every Pak that a recall pipeline considers — selected, deferred, or excluded. The 28 codes catalogued below are the closed registry shipped with TIP-1.0 (`pak-reason-codes-v1`).
+The `pak_reason_codes` table on a TokenPak recall store carries the **why** behind every Pak that a recall pipeline considers — selected, deferred, or excluded. The 28 codes catalogued below are the closed registry shipped with TPK-1.0 (`pak-reason-codes-v1`).
 
 In OSS, these codes are an **observability tag set**. The Pak is selected (or rejected) by the caller's own logic; the reason rows let humans, dashboards, and audit trails see why each decision was made. Scoring against these codes — turning them into an actual ranker — is Pro daemon behaviour.
 

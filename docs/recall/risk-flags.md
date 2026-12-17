@@ -1,6 +1,6 @@
 # Pak Risk Flags
 
-The `pak_risk_flags` table on a TokenPak recall store carries the **risk signal** for every Pak in a Context Package. The 13 flags catalogued below are the closed registry shipped with TIP-1.0 (`pak-risk-flags-v1`), each pinned to a fixed severity in `{info, warn, block}`.
+The `pak_risk_flags` table on a TokenPak recall store carries the **risk signal** for every Pak in a Context Package. The 13 flags catalogued below are the closed registry shipped with TPK-1.0 (`pak-risk-flags-v1`), each pinned to a fixed severity in `{info, warn, block}`.
 
 - **Machine-readable source of truth:** [`pak-risk-flags-v1.json`](https://docs.tokenpak.ai/schemas/tip/pak-risk-flags-v1.json) on the registry.
 - **OSS persistence:** `pak_risk_flags` join table (recall storage v3 migration).

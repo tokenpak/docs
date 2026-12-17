@@ -11,7 +11,7 @@ header; peers use them to decide whether a connection can proceed (see
 
 Every label matches `^(tip|ext)\.[a-z0-9._-]+$`:
 
-- **`tip.<name>`** — reserved by TIP-1.0. The catalog of recognized `tip.*`
+- **`tip.<name>`** — reserved by TPK-1.0. The catalog of recognized `tip.*`
   labels is defined by the schema; a component publishes a subset of them.
 - **`ext.<namespace>.<name>`** — an extension label owned by an implementer.
   Namespace it so it cannot collide with a TIP-reserved label or another
@@ -40,7 +40,7 @@ unless noted.
 
 | Label | What it asserts |
 |---|---|
-| `tip.compression.v1` | Runs TIP-1.0 context compression before dispatch, reducing tokens without changing semantic content. |
+| `tip.compression.v1` | Runs TPK-1.0 context compression before dispatch, reducing tokens without changing semantic content. |
 | `tip.byte-preserved-passthrough` | Preserves exact request-body bytes on passthrough (no re-serialization). `passthrough-sensitive`. Required where billing routing depends on body bytes. |
 | `tip.cache.provider-observer` | Reports provider cache hits separately from TokenPak cache hits and never conflates them. |
 | `tip.telemetry.wire-side` | Writes one wire-side telemetry row per request to the telemetry store. |
@@ -88,11 +88,11 @@ A proxy publishing the subset of `tip.*` labels it actually implements:
 
 ```json
 {
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "labels": [
     {
       "id": "tip.compression.v1",
-      "description": "Runs TIP-1.0 context compression before dispatch.",
+      "description": "Runs TPK-1.0 context compression before dispatch.",
       "class": "profile-specific",
       "profiles": ["tip-proxy"]
     },

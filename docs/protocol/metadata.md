@@ -8,7 +8,7 @@ call without re-parsing headers.
 - **Machine-readable source of truth:** [`metadata-v1.json`](https://docs.tokenpak.ai/schemas/tip/metadata-v1.json)
 
 The schema is **closed** (`additionalProperties: false`): every top-level field
-below is defined by TIP-1.0. Component-specific data goes under the namespaced
+below is defined by TPK-1.0. Component-specific data goes under the namespaced
 `ext` object, never as a new top-level key.
 
 ## Fields
@@ -37,7 +37,7 @@ behalf of Claude Code:
 ```json
 {
   "request_id": "018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2",
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "profile": "tip-proxy",
   "provider": "anthropic",
   "model": "claude-opus-4-7",
@@ -59,7 +59,7 @@ inferring a brand:
 ```json
 {
   "request_id": "018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2",
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "profile": "tip-proxy",
   "provider": "unknown",
   "client": "custom-sdk"
@@ -74,7 +74,7 @@ it cannot collide with a future core field:
 ```json
 {
   "request_id": "018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2",
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "profile": "tip-adapter",
   "ext": {
     "acme": {

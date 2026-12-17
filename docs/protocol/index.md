@@ -1,18 +1,18 @@
-# TIP-1.0 — TokenPak Integrity Protocol
+# TPK-1.0 — TokenPak Protocol
 
-**TIP-1.0** is the contract a component implements to interoperate with TokenPak.
+**TPK-1.0** is the contract a component implements to interoperate with TokenPak.
 If you are building an adapter, a plugin, an alternate proxy, a dashboard, or any
 tool that sits on the same wire as TokenPak, this section is the normative
 reference for the headers, metadata, manifests, capabilities, telemetry, and
 error shapes you are expected to produce and consume.
 
 > **You do not need this section to *use* TokenPak.** `pip install tokenpak` and
-> you are done. TIP-1.0 is for **implementers** — third-party integration
+> you are done. TPK-1.0 is for **implementers** — third-party integration
 > authors and CI tooling — not end users.
 
-## What TIP-1.0 covers
+## What TPK-1.0 covers
 
-TIP-1.0 is a small, stable surface. It standardizes:
+TPK-1.0 is a small, stable surface. It standardizes:
 
 - **Wire headers** — the `X-TokenPak-*` headers carried on data-plane requests
   and responses. See [Wire headers](wire-headers.md).
@@ -36,7 +36,7 @@ byte-for-byte.
 
 ## The canonical schemas
 
-Every shape in TIP-1.0 has a machine-readable JSON Schema published on the
+Every shape in TPK-1.0 has a machine-readable JSON Schema published on the
 registry. These `$id` URLs are the authoritative source of truth — this prose
 describes them, but the schema files define them.
 
@@ -102,7 +102,7 @@ These three rules run through every schema in this section:
 
 ## Reading order
 
-If you are implementing TIP-1.0 for the first time, read in this order:
+If you are implementing TPK-1.0 for the first time, read in this order:
 
 1. [Versioning & compatibility](versioning.md) — how you declare what you speak.
 2. [Capabilities](capabilities.md) — how you declare what you do.

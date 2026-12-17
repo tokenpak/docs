@@ -4,7 +4,7 @@
 
 ### Is TokenPak production-ready?
 
-TokenPak is alpha-stage open-source software. The proxy core, Spend Guard, request records and the Claude Code and Codex integrations ship in the current release; interfaces can still change. The default proxy forwards the request and preserves conversation turns; explicit context and compression tools are separate. Some surfaces (Pak scoring and assembly, fleet orchestration, advanced recipes) are read-only or experimental — see [Known Limitations](KNOWN_LIMITATIONS.md) for the current line.
+TokenPak is alpha-stage open-source software. The proxy core, TokenPakGuard, request records and the Claude Code and Codex integrations ship in the current release; interfaces can still change. The default proxy forwards the request and preserves conversation turns; explicit context and compression tools are separate. Some surfaces (Pak scoring and assembly, fleet orchestration, advanced recipes) are read-only or experimental — see [Known Limitations](KNOWN_LIMITATIONS.md) for the current line.
 
 We don't claim an SLA for the OSS package: TokenPak runs on your machine, so reliability is determined by your machine and the upstream provider, not by any infrastructure we operate.
 
@@ -14,7 +14,7 @@ Yes. The TokenPak core is Apache 2.0 licensed, and `pip install tokenpak` instal
 
 ### Why is it free?
 
-TokenPak is built in the open because it works better that way. The protocol it implements (TIP-1.0) is a public spec; the proxy is its reference implementation. Sustainable open-source projects work when the source is honest, the docs match the code, and the development cadence is real — that's the bar we hold ourselves to.
+TokenPak is built in the open because it works better that way. The protocol it implements (TPK-1.0) is a public spec; the proxy is its reference implementation. Sustainable open-source projects work when the source is honest, the docs match the code, and the development cadence is real — that's the bar we hold ourselves to.
 
 ### What providers does TokenPak support?
 
@@ -154,13 +154,13 @@ TokenPak tracks input and output tokens and multiplies by provider pricing. Pric
 
 ### Can I set a budget/cost limit?
 
-Yes — that's what **Spend Guard** does. It ships in the current release as a pre-send circuit breaker:
+Yes — that's what **TokenPakGuard** does. It ships in the current release as a pre-send circuit breaker:
 
 ```bash
 tokenpak budget --help
 ```
 
-Defaults are context-window-percentage based (90% warn / 100% hard stop). Dollar-based rolling caps are opt-in. When a request would exceed the cap, TokenPak returns HTTP 402 with `error.type=tokenpak_spend_guard_blocked` and a clear release directive — instead of letting a runaway agent burn through a budget. Full details in the Spend Guard section of the [configuration docs](configuration.md).
+Defaults are context-window-percentage based (90% warn / 100% hard stop). Dollar-based rolling caps are opt-in. When a request would exceed the cap, TokenPak returns HTTP 402 with `error.type=tokenpak_spend_guard_blocked` and a clear release directive — instead of letting a runaway agent burn through a budget. Full details in the TokenPakGuard section of the [configuration docs](configuration.md).
 
 ---
 

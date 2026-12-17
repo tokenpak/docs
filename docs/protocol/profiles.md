@@ -17,7 +17,7 @@ Every manifest carries the same identity core:
 
 | Field | Meaning |
 |---|---|
-| `tip_version` | TIP version the manifest targets (`TIP-1.0`). |
+| `tip_version` | TIP version the manifest targets (`TPK-1.0`). |
 | `id` | Lowercase, hyphen-separated identifier (`^[a-z0-9][a-z0-9-]*$`). |
 | `name` | Human-readable name. |
 | `version` | The component's own version string. |
@@ -44,7 +44,7 @@ whether the companion attaches. The required `client.mode` field is one of `cli`
 
 ```json
 {
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "id": "claude-code",
   "name": "Claude Code",
   "version": "1.0.0",
@@ -54,7 +54,7 @@ whether the companion attaches. The required `client.mode` field is one of `cli`
     "tip.companion.session-journal"
   ],
   "compatibility": {
-    "tip_version_range": ">=TIP-1.0,<TIP-2.0",
+    "tip_version_range": ">=TPK-1.0,<TIP-2.0",
     "requires_profile": ["tip-proxy"]
   },
   "client": {
@@ -87,14 +87,14 @@ A provider profile describes how an outbound provider is invoked.
 
 ```json
 {
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "id": "anthropic",
   "name": "Anthropic",
   "version": "1.0.0",
   "kind": "provider-profile",
   "capabilities": [],
   "compatibility": {
-    "tip_version_range": ">=TIP-1.0,<TIP-2.0"
+    "tip_version_range": ">=TPK-1.0,<TIP-2.0"
   },
   "provider": {
     "name": "anthropic",

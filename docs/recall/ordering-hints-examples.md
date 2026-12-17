@@ -14,7 +14,7 @@ The full TIP context-package schema is published at [`https://docs.tokenpak.ai/s
 
 ## The byte-shape invariant
 
-`ordering_hints` is additive within TIP-1.x. The receiver-side contract is:
+`ordering_hints` is additive within TPK-1.x. The receiver-side contract is:
 
 !!! note "Ignorant receivers produce a valid package"
     A receiver that does not recognise `ordering_hints` ignores the field and produces a **valid** (just unoptimised) package. The receiver's behaviour is identical to the pre-addendum behaviour.
@@ -45,7 +45,7 @@ class OrderingHints:
 | `cache_sensitive_blocks` | `()` | Block IDs whose ordering must not change once assembled. |
 | `anchor_block_position` | `END` | Where hydrated anchor snippets sit. Closed enum: `END`, `INLINE`, `OMIT`. |
 
-`anchor_block_position` is a closed enum within TIP-1.x — receivers reading an unknown value raise `ValueError`. The field set itself is additive (new optional fields may be added in a future TIP-1.x minor), but the enum admits no surprise values.
+`anchor_block_position` is a closed enum within TPK-1.x — receivers reading an unknown value raise `ValueError`. The field set itself is additive (new optional fields may be added in a future TPK-1.x minor), but the enum admits no surprise values.
 
 ---
 

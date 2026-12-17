@@ -1,8 +1,8 @@
 # Versioning & compatibility
 
-TIP versions are written `TIP-<MAJOR>.<MINOR>` — this release is **TIP-1.0**.
+TIP versions are written `TIP-<MAJOR>.<MINOR>` — this release is **TPK-1.0**.
 Every TIP-aware request and response carries the version it was emitted under in
-the `X-TokenPak-TIP-Version` header (`TIP-1.0`), and every component declares the
+the `X-TokenPak-TIP-Version` header (`TPK-1.0`), and every component declares the
 version range it can speak in its manifest's `compatibility` block.
 
 - **Machine-readable source of truth:** [`compatibility-v1.json`](https://docs.tokenpak.ai/schemas/tip/compatibility-v1.json)
@@ -11,8 +11,8 @@ version range it can speak in its manifest's `compatibility` block.
 
 | Change | Bump | What a peer should expect |
 |---|---|---|
-| New optional field, new capability label, new error code | **MINOR** (`TIP-1.0` → `TIP-1.1`) | Additive only. Existing fields keep their meaning; older peers ignore what they do not recognize. |
-| Removing or repurposing a field, tightening a required set, breaking a wire shape | **MAJOR** (`TIP-1.x` → `TIP-2.0`) | Not backward compatible. A peer that only speaks the older MAJOR may refuse to connect. |
+| New optional field, new capability label, new error code | **MINOR** (`TPK-1.0` → `TIP-1.1`) | Additive only. Existing fields keep their meaning; older peers ignore what they do not recognize. |
+| Removing or repurposing a field, tightening a required set, breaking a wire shape | **MAJOR** (`TPK-1.x` → `TIP-2.0`) | Not backward compatible. A peer that only speaks the older MAJOR may refuse to connect. |
 
 The rule of thumb: **MINOR is safe to adopt without code changes; MAJOR is not.**
 Declare the widest range you can actually honor so peers can negotiate against
@@ -43,19 +43,19 @@ operator followed by a `TIP-MAJOR.MINOR` value, and all predicates must hold:
 
 | Range | Means |
 |---|---|
-| `>=TIP-1.0,<TIP-2.0` | TIP-1.0 and any later 1.x, but not 2.x. The standard "I speak TIP-1" declaration. |
+| `>=TPK-1.0,<TIP-2.0` | TPK-1.0 and any later 1.x, but not 2.x. The standard "I speak TIP-1" declaration. |
 | `>=TIP-1.2` | TIP-1.2 and everything after, with no upper bound. |
-| `==TIP-1.0` | Exactly TIP-1.0, nothing else. |
+| `==TPK-1.0` | Exactly TPK-1.0, nothing else. |
 
 ## Worked example
 
-A provider adapter that speaks TIP-1.x, needs its peer to be a proxy that
+A provider adapter that speaks TPK-1.x, needs its peer to be a proxy that
 preserves request bytes, and will opt into intent headers if the peer offers
 them:
 
 ```json
 {
-  "tip_version_range": ">=TIP-1.0,<TIP-2.0",
+  "tip_version_range": ">=TPK-1.0,<TIP-2.0",
   "requires_profile": ["tip-proxy"],
   "requires_peer_capabilities": [
     "tip.byte-preserved-passthrough"
@@ -81,7 +81,7 @@ A component is retired in two stages so downstream peers are never surprised:
 
 ```json
 {
-  "tip_version_range": ">=TIP-1.0",
+  "tip_version_range": ">=TPK-1.0",
   "deprecated_since": "TIP-1.3",
   "removed_at": "TIP-2.0"
 }

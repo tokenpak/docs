@@ -1,17 +1,17 @@
 ---
-title: "TIP Session Reroute"
+title: "TokenPak Session Reroute"
 rung: 2
-audience: Developers configuring automatic continue-vs-cold-start session forecasting and TIP Handoff Paks.
+audience: Developers configuring automatic continue-vs-cold-start session forecasting and TPK Handoff Paks.
 updated: 2026-12-10
 status: current
 ---
 
-# TIP Session Reroute
+# TokenPak Session Reroute
 
-**TIP Session Reroute** is TokenPak's automatic continue-vs-cold-start advisor
+**TokenPak Session Reroute** is TokenPak's automatic continue-vs-cold-start advisor
 and pre-send circuit breaker. On every coding-agent turn, it calculates whether
 continuing the current session (with a warm, expired, or cold prompt cache)
-beats cold-starting a fresh session seeded with a compact **TIP Handoff Pak**.
+beats cold-starting a fresh session seeded with a compact **TPK Handoff Pak**.
 
 ---
 
@@ -39,8 +39,8 @@ continuing a warm thread often wins on short on-topic follow-ups. Continuing
 
 | Mode | Behavior |
 |------|----------|
-| `advise` *(default)* | Evaluates every proxied request locally with zero upstream calls, attaches `X-TokenPak-Reroute*` response headers, and writes a TIP-1.x Handoff Pak when cold-starting wins. Never blocks traffic. |
-| `enforce` | Pauses before provider send with HTTP `402` (`error.type = "tokenpak_reroute_recommended"`) carrying exact cost curves, break-even turns, and a ready-to-paste `seed_prompt`. Prepend `[TIP: reroute=skip]` or `[TIP: allow=once]` to continue the current session anyway. |
+| `advise` *(default)* | Evaluates every proxied request locally with zero upstream calls, attaches `X-TokenPak-Reroute*` response headers, and writes a TPK-1.x Handoff Pak when cold-starting wins. Never blocks traffic. |
+| `enforce` | Pauses before provider send with HTTP `402` (`error.type = "tokenpak_reroute_recommended"`) carrying exact cost curves, break-even turns, and a ready-to-paste `seed_prompt`. Prepend `[TPK: reroute=skip]` or `[TPK: allow=once]` to continue the current session anyway. |
 | `off` | Disabled (`TOKENPAK_REROUTE_ENABLED=0` or `reroute.mode: off`). |
 
 ---
@@ -59,7 +59,7 @@ reroute:
   min_savings_pct: 15.0        # minimum % savings over horizon
   drift_threshold: 0.72        # topic-pivot score threshold (0.0–1.0)
   cache_ttl_seconds: 300       # ephemeral prompt-cache TTL window
-  write_handoff_pak: true      # save TIP-1.x Handoff Paks under <home>/paks/handoffs/
+  write_handoff_pak: true      # save TPK-1.x Handoff Paks under <home>/paks/handoffs/
 ```
 
 Environment variable overrides:
@@ -86,10 +86,10 @@ tokenpak reroute status --hours 24
 tokenpak reroute simulate --history-tokens 80000 --cache expired
 tokenpak reroute simulate --history-tokens 95000 --cache warm --drift 0.85
 
-# Evaluate a live session or request JSON and display the TIP Handoff Pak
+# Evaluate a live session or request JSON and display the TPK Handoff Pak
 tokenpak reroute check --request-json request.json --pack
 
-# Generate and save a validated TIP-1.x Handoff Pak (.pak.json)
+# Generate and save a validated TPK-1.x Handoff Pak (.pak.json)
 tokenpak reroute pack --request-json request.json --out handoff.pak.json
 ```
 
@@ -120,11 +120,11 @@ curl -s http://127.0.0.1:8766/v1/messages/reroute \
 - `X-TokenPak-Reroute-Drift`: `on_topic` | `partial_shift` | `topic_pivot`
 - `X-TokenPak-Reroute-Savings-USD`: projected net USD savings over the horizon
 - `X-TokenPak-Reroute-Break-Even-Turns`: first turn where cold-starting beats continuing
-- `X-TokenPak-Reroute-Handoff-Pak`: local path to the generated TIP Handoff Pak (when written)
+- `X-TokenPak-Reroute-Handoff-Pak`: local path to the generated TPK Handoff Pak (when written)
 
 ### Inline bypass in `enforce` mode
 
 When `reroute.mode: enforce` pauses a request with HTTP `402`, either start a
 fresh session using the returned `seed_prompt`, or prepend
-`[TIP: reroute=skip]` (or `[TIP: allow=once]`) to continue the current session.
-TokenPak strips the `[TIP: ...]` prefix before forwarding upstream.
+`[TPK: reroute=skip]` (or `[TPK: allow=once]`) to continue the current session.
+TokenPak strips the `[TPK: ...]` prefix before forwarding upstream.
