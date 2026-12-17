@@ -2,21 +2,50 @@
 title: "TokenPak quickstart: your first measured receipt"
 rung: 1
 audience: Developers installing TokenPak for the first time.
-updated: 2026-10-07
+updated: 2026-12-15
 status: current
 ---
 
 # TokenPak quickstart: your first measured receipt
 
-This quickstart is for developers installing TokenPak for the first time.
-Install it, launch your agent through it, and get a measured receipt on the
-first request, then see your session's usage and runway as you work, without
-changing your code. The reference target is five minutes.
+Start with a sample coding task, then [install TokenPak](#install) for an offline tour. The last steps show how to measure your first live request.
+
+## Compare two test runs
+
+A coding assistant needs to fix one failing test. Both runs contain the same bug and the same assertion. In one run the test setup also prints the same line 40 times.
+
+| Sample log | Estimated input | Estimated prompt | What changed |
+| --- | ---: | ---: | --- |
+| Repeated setup message | 727 | 134 | One line records all 40 occurrences |
+| Short log | 117 | 117 | Everything stays in place |
+
+The [SDK preview](https://github.com/tokenpak/tokenpak/pull/742) estimates one token per four characters across the whole prompt. Both runs keep the task, source, test, failure and project note. The estimates describe these examples only. Provider token counts and billing can differ.
+
+Here is the part a developer should check before sharing the prompt.
+
+```text
+Fix the empty cart without changing prices for a populated cart.
+
+def total(items):
+    if items:
+        return sum(item.price for item in items)
+
+def test_empty_cart():
+    assert total([]) == 0
+
+INFO inventory fixture loaded for the cart integration tests (×40)
+AssertionError: expected 0, got None
+1 failed, 9 passed
+```
+
+If repeated events matter to the diagnosis, keep the original log. For example, a timing issue may depend on exactly when each retry occurred.
+
+This example uses the development SDK. The released `tokenpak demo` below shows a separate sample session and needs no provider account.
 
 ## Install
 
 ```bash
-pip install tokenpak
+python -m pip install tokenpak
 ```
 
 Requires **Python 3.10+** (classifiers declare 3.10–3.13; on 3.13, the optional `tree-sitter-languages` wheel is unavailable and affected features gracefully degrade).
@@ -27,6 +56,10 @@ Verify your installation works:
 tokenpak --help
 tokenpak status
 ```
+
+## Try it offline
+
+Run `tokenpak demo` for a sample session without a provider account or a model call. To check the proxy from your own code, see the [Python SDK guide](guides/python-sdk.md). The remaining steps use your own client. Requests to a provider can incur charges.
 
 ## Configure and start
 
@@ -127,7 +160,7 @@ Check health:
 curl http://127.0.0.1:8766/health
 ```
 
-The expected response includes `{"status": "ok", "version": "1.31.0"}`.
+Look for `"status": "ok"`. Compare the returned `version` with `tokenpak --version`. If they differ, check which environment started the proxy.
 
 ## See your usage and savings
 

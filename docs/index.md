@@ -2,7 +2,7 @@
 title: TokenPak
 rung: 1
 audience: Developers evaluating or getting started with TokenPak.
-updated: 2026-12-10
+updated: 2026-12-15
 status: current
 hide:
   - navigation
@@ -10,6 +10,21 @@ hide:
 ---
 
 # TokenPak
+
+## Try a failing test
+
+An empty cart returns `None` instead of zero. The useful evidence is a small function, a test and the failure. Forty copies of the same setup message make that evidence harder to find.
+
+[Compare the two logs and see the prompt](QUICKSTART.md#compare-two-test-runs). You can read the example without installing anything or connecting a provider.
+
+For an offline tour of session costs, handoffs and spending limits, use Python 3.10 or later.
+
+```bash
+python -m pip install tokenpak
+tokenpak demo
+```
+
+## Connect your coding agent
 
 **The local TIP control plane for coding agents.**
 
@@ -84,8 +99,9 @@ operates no cloud relay and requires no application code changes.
 
 ## Quick start
 
+[Check the local proxy from Python](guides/python-sdk.md) or run your usual coding agent in a second terminal. Provider requests can incur charges.
+
 ```bash
-uv tool install tokenpak                         # or: pip install tokenpak
 tokenpak serve --profile balanced --stats-footer # terminal 1
 tokenpak codex                                   # terminal 2 (or: tokenpak claude)
 ```
@@ -112,6 +128,7 @@ tokenpak reroute simulate --history-tokens 80000 --cache expired
 | [Terminal Forecasts](companion-session-forecast.md) | Calibrated session runway in Claude Code and Codex |
 | [Configuration](configuration.md)          | YAML + environment variables (`reroute:`, `spend_guard:`, proxy settings) |
 | [Environment Variables](env-vars.md)       | Complete `TOKENPAK_*` reference |
+| [Python SDK](guides/python-sdk.md) | Read local health, cache activity and handoffs |
 | [CLI Reference](cli-reference.md)          | Verbs, flags, and exit codes |
 | [Architecture](architecture.md)            | Three planes, TIP spine, and proxy-centered design |
 | [Savings](SAVINGS.md)                      | Causal attribution of provider cache hits vs. explicit compaction |

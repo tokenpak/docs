@@ -16,9 +16,8 @@ Two things are worth measuring **separately**, and we keep them separate here:
   is dominated by network hops and connection behavior, not by TokenPak's
   internal work.
 
-We do **not** publish specific latency numbers yet. Any figure we publish will
-be backed by a reproducible benchmark receipt (see
-[Benchmarks](#benchmarks-coming-soon) below) rather than an ad-hoc measurement.
+We have yet to publish specific latency numbers. Any figure we publish will
+include a reproducible [benchmark receipt](#benchmark-evidence).
 
 ---
 

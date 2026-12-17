@@ -80,7 +80,7 @@ merged row by row. `~/.tokenpak` is never changed or deleted. The command
 refuses while the proxy or a companion session is in use, and a successful
 `--apply` writes a receipt, `home-migrated.json`, in `~/.tpk`. `tokenpak doctor`
 then reports `migrated on <time>`. See the
-[1.31.0 upgrade guide](upgrading.md#merge-the-older-home-folder-with-tokenpak-home-migrate)
+[1.31.0 upgrade guide](upgrading-1.31.0.md#merge-the-older-home-folder-with-tokenpak-home-migrate)
 for the full behavior.
 
 ---

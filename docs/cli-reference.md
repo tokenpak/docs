@@ -13,23 +13,23 @@ Guided first-run configuration. Prompts interactively when stdin is a terminal. 
 
 **Flags:**
 
-- `--profile` — Compression profile to use, instead of prompting — choices: `minimal`, `balanced`, `aggressive`
+- `--profile` — TIP Control-Plane profile to use, instead of prompting — choices: `minimal`, `balanced`, `aggressive`
 - `--port` — Proxy port to configure (default 8766)
+- `--reroute-mode` — TIP Session Reroute mode to write into config.yaml (off, advise, enforce) — choices: `off`, `advise`, `enforce`
+- `--budget-daily` — Optional daily Spend Guard budget cap in USD
 - `--yes` — Overwrite an existing config without confirming
 - `--start` — Also start the proxy after writing config (default: config only)
 
 ### `tokenpak start`
 
-Start the TokenPak proxy server. The proxy listens on localhost:PORT and
-forwards requests to your configured LLM providers. The default proxy
-preserves conversation turns; explicit context and compression tools are
-separate.
+Start the TokenPak local TIP Control-Plane proxy on localhost:PORT.
+Provides pre-send Spend Guard, automatic Session Reroute, prompt-cache
+forensics, calibrated forecasting, and optional context compaction.
 
 Example:
-  tokenpak start --port 8888 --workers 4
+  tokenpak start --port 8766
 
-(See also `tokenpak serve` for telemetry/ingest variants.)
-The proxy reads config from tokenpak.yaml or ~/.tokenpak/config.yaml
+(See also `tokenpak serve` for foreground execution.)
 
 **Flags:**
 
@@ -70,7 +70,7 @@ View API spend
 - `--month` — Show monthly totals
 - `--by-model` — Break down by model
 - `--export-csv` — Export as CSV
-- `--json` — Emit machine-readable JSON output (mutually exclusive with `--export-csv`)
+- `--json` — Emit machine-readable JSON output
 
 **Subcommands:**
 
@@ -84,15 +84,18 @@ Check proxy health
 **Flags:**
 
 - `--line` — Compact session forecast
-- `--session` — Exact native session ID
+- `--session` — Exact native session ID (default: )
 - `--limit` — Max retry events to show (default: 20)
 - `--full` — Expanded view with all details
 - `--by-source` — Breakdown by request source (Claude Code, Codex, API, etc.)
 - `--by-provider` — Breakdown by provider (Anthropic, OpenAI, Google, etc.)
 - `--tip-cache` — Show compact TIP cache attribution only
+- `--watch` — Live split-pane TIP Control-Plane HUD (refreshes every 2s)
+- `--interval` — Refresh interval in seconds for --watch (default: 2.0) (default: 2.0)
+- `--once` — ==SUPPRESS==
 - `--minimal` — One-line savings summary
 - `--json` — Full JSON data dump
-- `--no-meme` — Suppress tagline
+- `--no-meme` — ==SUPPRESS==
 - `--days` — Filter to last N days (combinable with --hours)
 - `--hours` — Filter to last N hours (combinable with --days)
 - `--fleet` — Fleet rollup view — reads rollup_daily
@@ -281,10 +284,8 @@ Update tokenpak
 
 **Subcommands:**
 
-- `apply` — Load a pending update (only when nothing is in use). Restarts TokenPak so a staged or installed update takes effect. Refuses, and changes nothing, while a request is in flight or a client is connected, and exits with code 9.
+- `apply` — Restart TokenPak so a staged or installed update takes effect. Refuses, and changes nothing, while a request is in flight or a client is connected.
   - `--check` — Report whether it would apply now, without restarting anything
-
-When an update is pending, `tokenpak update` reports it instead of downloading it again, and `tokenpak status`, `tokenpak doctor` and the stats footer show it (for example `1.30.3 → 1.31.0, applies at next launch`). The companion status line ends with `update <version> pending` when there is room.
 
 ### `tokenpak uninstall`
 
@@ -346,6 +347,67 @@ Live dashboard
   - `HOST` — SSH host or user@host to disconnect
   - `--ssh-user` — SSH username when HOST does not include user@
   - `--json` — Output disconnect result as JSON
+
+### `tokenpak reroute`
+
+TIP Session Reroute: compare continuing a warm/expired/cold cached session against cold-starting a fresh session seeded with a compact TIP Handoff Pak.
+
+**Flags:**
+
+- `--hours` — ==SUPPRESS== (default: 24)
+- `--all` — ==SUPPRESS==
+- `--db` — ==SUPPRESS==
+- `--json` — Emit JSON output
+
+**Subcommands:**
+
+- `status`
+  - `--hours` — Lookback window in hours (default 24) (default: 24)
+  - `--all` — Scan all recorded sessions
+  - `--db` — Path to monitor.db
+  - `--json` — Emit JSON output
+- `check`
+  - `--request-json` — Path to /v1/messages JSON file (or '-' for stdin)
+  - `--session` — Session ID to read cache state from monitor.db (default: )
+  - `--model` — Model ID override (e.g. claude-sonnet-4-6)
+  - `--prompt` — Candidate next user message for topic-drift check
+  - `--history-tokens` — Override accumulated history tokens
+  - `--system-tokens` — Override system/tool prefix tokens
+  - `--cache` — Cache warmth state (default: auto from monitor.db / cache_control) (default: auto) — choices: `auto`, `warm`, `expired`, `cold`
+  - `--drift` — Explicit topic drift override (0.0-1.0)
+  - `--horizon` — Forecast horizon in turns
+  - `--db` — Path to monitor.db
+  - `--pack` — Print generated TIP Handoff Pak seed prompt
+  - `--json` — Emit JSON output
+- `simulate`
+  - `--history-tokens` — Accumulated conversation history tokens (default: 60000) (default: 60000)
+  - `--system-tokens` — Static system prompt + tool schema tokens (default: 8000) (default: 8000)
+  - `--current-tokens` — Current turn prompt tokens (default: 400) (default: 400)
+  - `--model` — Model ID for provider pricing (default: claude-sonnet-4-6) (default: claude-sonnet-4-6)
+  - `--cache` — Simulated cache state (default: warm) (default: warm) — choices: `warm`, `expired`, `cold`
+  - `--drift` — Simulated topic drift score 0.0 (on-topic) to 1.0 (full pivot)
+  - `--horizon` — Number of upcoming turns to simulate (default: 8) (default: 8)
+  - `--json` — Emit JSON output
+- `pack`
+  - `--request-json` — Path to /v1/messages JSON file (or '-' for stdin)
+  - `--session` — Source session ID (default: )
+  - `--model` — Optional model ID override
+  - `--out` — Optional output file path (.pak.json)
+  - `--prompt-only` — Print only the paste-ready seed prompt
+  - `--json` — Emit JSON output
+
+### `tokenpak cache-audit`
+
+Prompt-cache forensics & invalidation root causes
+
+**Flags:**
+
+- `--hours` — Lookback window in hours (default: 24) (default: 24)
+- `--all` — Inspect full monitor.db history
+- `--model` — Filter by exact model ID (default: )
+- `--session` — Filter by session ID (default: )
+- `--db` — Explicit monitor.db path
+- `--json` — Emit JSON output
 
 ### `tokenpak models`
 
@@ -443,7 +505,7 @@ Start proxy server
 - `--profile` — Workflow profile for this proxy process (default: TOKENPAK_PROFILE or balanced) — choices: `safe`, `balanced`, `aggressive`, `agentic`, `transparent`
 - `--stats-footer` — Print a per-request token-savings receipt (estimated dollars) in the proxy terminal (default: off)
 - `--shutdown-timeout` — Seconds to wait for in-flight requests to complete before forcing shutdown (default: 30, or TOKENPAK_SHUTDOWN_TIMEOUT env var)
-- `--safe` — Apply legacy safety compatibility settings for this process; does not toggle default HTTP body compaction. `TOKENPAK_COMPACT` and its threshold are compatibility-only there — only integrations that explicitly call the request-compaction helper are affected.
+- `--safe` — Apply legacy safety compatibility settings for this process; does not toggle default HTTP body compaction.
 
 ---
 
@@ -516,10 +578,40 @@ Inspect, validate, and migrate the TokenPak home directory. All paths resolve th
   - `--json`
 - `explain`
   - `--json`
-- `migrate` — Merge the legacy ~/.tokenpak/ home into the canonical ~/.tpk/ home. Prints the plan by default and writes only with `--apply`. Backs up every changed target first, never changes or deletes ~/.tokenpak/, refuses while TokenPak is in use, and writes a `home-migrated.json` receipt on success.
+- `migrate` — Merge TokenPak state from the legacy ~/.tokenpak/ home into the canonical ~/.tpk/ home. Prints a plan by default; --apply writes it. Databases are merged row by row, files that differ keep the canonical copy with the legacy one saved beside it as <name>.legacy, and every changed target is backed up first. The legacy home is never modified or removed. Refuses while the proxy or a companion session is in use.
   - `--apply` — Write the changes (default: print the plan only)
   - `--dry-run` — Print the plan without writing (this is the default)
   - `--json` — Machine-readable output
+
+### `tokenpak ica`
+
+TIP Handoff & Lazy-Context Toolkit (backwards-compatible `ica` alias): validate CTP codebooks/schemas, manage content-addressed ctx:// chunks, evaluate multi-arm fidelity gates, and test calibrated signed-effect routing.
+
+**Subcommands:**
+
+- `status`
+  - `--json` — Emit JSON output
+- `packcheck`
+  - `--json` — Emit JSON output
+- `ctx`
+- `eval`
+  - `--input` — JSON file with reference, repeat, and candidates arms
+  - `--draws` — Bootstrap draws (default 2000) (default: 2000)
+  - `--seed` — Bootstrap RNG seed (default: 57001)
+  - `--delta` — Non-inferiority margin in percentage points (default: 10.0)
+  - `--max-cost-ratio` — Optional G-b max candidate/reference token ratio
+  - `--json` — Emit JSON output
+- `route-eval`
+  - `--input` — JSON file with dev/test features and local/peer correctness
+  - `--max-ratio` — Causal per-session escalation cap (default: 0.25)
+  - `--json` — Emit JSON output
+- `hook`
+  - `--store` — SQLite ContextStore DB path
+  - `--recipient` — Recipient agent/session ID for ACL
+  - `--prompt-json` — JSON file (or '-' for stdin) with static_prefix, task, and chunks[]
+  - `--writer` — Writer ID recorded in ctx store (default: hook)
+  - `--ttl` — Chunk TTL in seconds (default: 3600.0)
+  - `--json` — Emit JSON output
 
 ### `tokenpak init`
 
@@ -587,13 +679,8 @@ Show compression savings summary.
 **Flags:**
 
 - `--days` — Rolling window in days (default: 30)
-- `--json` — Structured savings output.
-- `--verify` — Compare the byte estimator with an independent tokenizer on a
-  packaged fixture corpus. Requires `tokenpak[tokens]` and cached encoding data
-  for offline use. This does not recount stored request text or change savings.
-
-See [measurement methodology](measurement-methodology.md) for the baseline,
-counting methods, aggregation, and limitations.
+- `--json` — Emit machine-readable JSON output
+- `--verify` — Cross-check token counting on the packaged fixture corpus
 
 ### `tokenpak vault`
 

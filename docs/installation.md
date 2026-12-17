@@ -1,341 +1,127 @@
 ---
-title: "installation"
-created: 2026-03-24T19:05:55Z
----
-# Installation & Setup
-
-Get TokenPak up and running in minutes.
-
+title: Install TokenPak
+rung: 1
+audience: Developers installing the command line and Python SDK.
+updated: 2026-12-15
+status: current
 ---
 
-## System Requirements
+# Install TokenPak
 
-- **Python:** 3.10+
-- **OS:** Linux, macOS, Windows
-- **Disk:** ~50 MB for package + dependencies
-- **RAM:** 512 MB minimum (1+ GB recommended for monitoring dashboard)
-- **Internet:** Required for API provider access
+Choose the command line for Claude Code or Codex. Choose the Python package if you also want to import the SDK from a project. Both include a local demo.
 
----
+If TokenPak is already installed, follow the [upgrade guide](upgrading.md) first. It covers existing service installations, state folders and paired Pro packages.
 
-## Step 1: Install via pip
+## Install the command line
 
-### Basic Installation
+If you have uv, use an isolated tool environment.
 
 ```bash
-pip install tokenpak
-```
-
-### Verify Installation
-
-```bash
+uv tool install tokenpak
 tokenpak --version
-# Output: tokenpak 1.25.1
+tokenpak demo
 ```
 
-### (Optional) Install with Extras
+The demo uses examples on your machine. It needs no provider account and sends no model request. Its numbers illustrate what the tools report. Your own session will have different results.
 
-TokenPak can optionally integrate with popular frameworks. These are NOT required but make integration easier:
+## Install the Python SDK
+
+Use Python 3.10 or newer. Create a virtual environment inside the project directory.
 
 ```bash
-# For LangChain integration
-pip install tokenpak[langchain]
-
-
-# For agentic frameworks
-pip install tokenpak[agentic]
-
-# All extras
-pip install tokenpak[all]
+python -m venv .venv
 ```
 
-If you skip extras, you can always add them later by upgrading.
+Activate it in your shell.
 
----
+=== "macOS or Linux"
 
-## Step 2: Set Provider API Keys (Optional)
+    ```bash
+    source .venv/bin/activate
+    ```
 
-TokenPak does not require an API key or an explicit model selection. Set a
-provider key only when your client sends direct API-key traffic to that
-provider. Already-authenticated clients can keep their existing credentials;
-for example, `tokenpak codex` reuses Codex OAuth and preserves Codex's selected
-or default model.
+=== "Windows PowerShell"
 
-For direct provider API traffic, set the relevant environment variable:
+    ```powershell
+    .\.venv\Scripts\Activate.ps1
+    ```
 
-### Anthropic (Claude)
+Install into that interpreter and check the environment.
 
 ```bash
-export ANTHROPIC_API_KEY="sk-ant-..."
+python -m pip install tokenpak
+python -m pip check
+python -c "from tokenpak.sdk import TokenPakClient"
+tokenpak --version
+tokenpak demo
 ```
 
-Get your API key: https://console.anthropic.com
+The import check exits quietly on success. A uv tool installation has a separate interpreter. To import the SDK, install it in the virtual environment used by your editor or script.
 
-### OpenAI
+## Connect a local client
+
+Start the proxy in a terminal and leave it running.
 
 ```bash
-export OPENAI_API_KEY="sk-..."
+tokenpak serve --stats-footer
 ```
 
-Get your API key: https://platform.openai.com/account/api-keys
-
-### Google Gemini
+Open a second terminal. If you used a virtual environment, activate it there too. Check the local endpoint before you start a coding session.
 
 ```bash
-export GOOGLE_API_KEY="AIza..."
+curl http://127.0.0.1:8766/health
 ```
 
-Get your API key: https://makersuite.google.com/app/apikey
+Look for `"status": "ok"`. Compare its version with `tokenpak --version` to check which installation is serving requests.
 
-### (Optional) Save to .env File
+### Python client
 
-For development, create a `.env` file in your project:
-
-```bash
-# .env
-ANTHROPIC_API_KEY=sk-ant-...
-OPENAI_API_KEY=sk-...
-GOOGLE_API_KEY=AIza...
-```
-
-Then load it before running:
-
-```bash
-set -a
-source .env
-set +a
-```
-
-Or use Python's `python-dotenv`:
-
-```bash
-pip install python-dotenv
-```
+The following script reads the local health endpoint. It uses no provider credentials and makes no model call.
 
 ```python
-from dotenv import load_dotenv
-load_dotenv()  # Loads .env automatically
+from tokenpak.sdk import TokenPakClient
+
+with TokenPakClient("http://127.0.0.1:8766") as client:
+    health = client.health()
+    print(health["status"], health["version"])
 ```
 
----
+See [Use TokenPak in a coding project](guides/python-sdk.md) to check the active session and inspect prompt cache reuse.
 
-## Step 3: Start the Proxy Server
+### Claude Code and Codex
 
-TokenPak runs as a local proxy server on port `8766` (configurable).
-
-### Start the Server
+Pick one launcher in your project directory. An authenticated client can use its existing login. Model requests use the provider account you choose and can incur charges.
 
 ```bash
-tokenpak start
+tokenpak codex
 ```
 
-(`tokenpak serve` is also accepted as an alias.)
-
-**Output:**
-```
-[2026-05-17 09:00:00] TokenPak Proxy v1.25.1 starting...
-[2026-05-15 09:00:00] Listening on http://127.0.0.1:8766
-[2026-05-15 09:00:00] Ready to proxy requests
-```
-
-The server is now running and ready to accept requests.
-
-### (Optional) Custom Port
+Or start Claude Code.
 
 ```bash
-tokenpak start --port 9000
+tokenpak claude
 ```
 
-### (Optional) Background Mode
+In the proxy terminal, look for a receipt after a request. See the [quick start](QUICKSTART.md) for a complete walkthrough.
 
-```bash
-nohup tokenpak start &
-# or
-tokenpak start --background
-```
+## Optional dependencies
 
-### (Optional) With Dashboard
+Add only the extras your project needs.
 
-```bash
-tokenpak dashboard
-```
+| For | Installation command |
+| --- | --- |
+| Tokenizer support | `python -m pip install "tokenpak[tokens]"` |
+| LiteLLM integration | `python -m pip install "tokenpak[integrations-litellm]"` |
+| LlamaIndex integration | `python -m pip install "tokenpak[llamaindex]"` |
+| AutoGen integration | `python -m pip install "tokenpak[autogen]"` |
 
-Shows a real-time dashboard of cost, token counts, and request history. The running proxy also serves a built-in HTML dashboard at `http://127.0.0.1:8766/dashboard`.
-
----
-
-## Step 4: Test the Installation
-
-### Python Client
-
-Create `test_tokenpak.py` using the standard Anthropic SDK pointed at the proxy:
-
-```python
-import anthropic
-
-# Point the standard Anthropic SDK at the local TokenPak proxy
-client = anthropic.Anthropic(
-    base_url="http://127.0.0.1:8766",  # Your proxy
-    api_key="sk-ant-...",              # Your API key
-)
-
-# Make a request
-response = client.messages.create(
-    model="claude-opus-4-8",
-    messages=[
-        {"role": "user", "content": "Say 'TokenPak is working!' in one sentence."}
-    ],
-    max_tokens=100
-)
-
-print("✅ TokenPak works!")
-print(f"Response: {response.content[0].text}")
-```
-
-(Alternatively, use the TokenPak SDK adapter: `from tokenpak.sdk import AnthropicAdapter`.)
-
-Run it:
-
-```bash
-python test_tokenpak.py
-```
-
-**Expected output:**
-```
-✅ TokenPak works!
-Response: TokenPak is working!
-```
-
-### Using curl
-
-```bash
-curl -X POST http://127.0.0.1:8766/v1/messages \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-ant-..." \
-  -d '{
-    "model": "claude-opus-4-8",
-    "max_tokens": 100,
-    "messages": [
-      {"role": "user", "content": "Hello"}
-    ]
-  }'
-```
-
----
-
-## Step 5: (Optional) Basic Configuration
-
-TokenPak works out-of-the-box with defaults, but you can customize it with a `config.yaml` file.
-
-### Create config.yaml
-
-```yaml
-# config.yaml
-
-# Proxy settings
-proxy:
-  port: 8766
-  host: 127.0.0.1
-
-# Default provider
-provider: anthropic  # or: openai, google, passthrough
-
-# Compression settings
-compression:
-  enabled: true
-  min_tokens: 1000  # Only compress if >1000 tokens
-
-# Telemetry (cost tracking, logging)
-telemetry:
-  enabled: true
-  log_file: "/tmp/tokenpak.log"
-
-# Vault integration (optional)
-vault:
-  enabled: false
-  root: "~/my-vault"
-  index_file: "~/.tokenpak/vault-index.json"
-```
-
-Then run:
-
-```bash
-tokenpak start --config config.yaml
-```
-
-See [Feature Matrix](./features.md) for full configuration options.
-
----
+Consult the [package metadata on PyPI](https://pypi.org/project/tokenpak/) for the complete list. The [adapter reference](adapters.md) describes the supported frameworks.
 
 ## Troubleshooting
 
-### "ImportError: No module named 'tokenpak'"
+- **Import fails.** Check `python -m pip show tokenpak` in the same interpreter your editor uses. Confirm the virtual environment is active.
+- **Connection refused.** Check the proxy terminal for startup errors. The local URL and port must match the running service.
+- **Port already in use.** Check the existing service first. For a second instance use `tokenpak serve --port 9000` and change the client URL to `http://127.0.0.1:9000`.
+- **Provider access fails.** Verify the client login or your provider configuration before sending another request. A successful local health check tests the proxy only.
 
-**Cause:** TokenPak not installed
-**Fix:**
-```bash
-pip install tokenpak
-```
-
-### "Connection refused (127.0.0.1:8766)"
-
-**Cause:** Proxy server not running
-**Fix:**
-```bash
-tokenpak start
-# (in another terminal)
-```
-
-### "ANTHROPIC_API_KEY not set"
-
-**Cause:** Environment variable missing
-**Fix:**
-```bash
-export ANTHROPIC_API_KEY="sk-ant-..."
-# Then start the proxy
-tokenpak start
-```
-
-### "Port 8766 already in use"
-
-**Cause:** Another process using port 8766
-**Fix:**
-```bash
-# Use a different port
-tokenpak start --port 9000
-
-# Or kill the process using 8766
-lsof -i :8766
-kill <pid>
-```
-
-### "YAML parsing error in config.yaml"
-
-**Cause:** Malformed YAML syntax
-**Fix:**
-- Check indentation (use spaces, not tabs)
-- Validate at https://yamllint.com/
-- See example `config.yaml` above
-
-For more help, see [Error Handling Guide](./error-handling.md).
-
----
-
-## Next Steps
-
-✅ **Installation complete!**
-
-- **Quick start:** Read the [Quick Start Guide](./QUICKSTART.md)
-- **Integrate with a framework:** See [Adapter Reference](./adapters.md)
-- **Set up monitoring:** Check [Observability](./observability.md)
-- **Configure production:** Review [Error Handling](./error-handling.md)
-
----
-
-## Uninstall
-
-```bash
-pip uninstall tokenpak
-```
-
-(No configuration files are left behind.)
+See [configuration](configuration.md), [error handling](error-handling.md) and [troubleshooting](troubleshooting.md).
