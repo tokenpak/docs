@@ -74,7 +74,7 @@ from a provider-side cache hit:
 {
   "request_id": "018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2",
   "timestamp": "2026-06-12T15:32:08Z",
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "profile": "tip-proxy",
   "provider": "anthropic",
   "model": "claude-opus-4-7",

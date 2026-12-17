@@ -1,6 +1,6 @@
 # Conformance
 
-A component is **TIP-1.0 conformant** when its manifest validates against the
+A component is **TPK-1.0 conformant** when its manifest validates against the
 right schema, it publishes the capabilities its profile requires, and the headers
 and telemetry it emits match the published shapes. This page walks through
 verifying each of those.
@@ -101,7 +101,7 @@ telemetry vectors make the closed-schema and honesty rules concrete:
 
 ## Conformance checklist
 
-A component is ready to call itself TIP-1.0 conformant when:
+A component is ready to call itself TPK-1.0 conformant when:
 
 - [ ] Its manifest validates against the matching manifest schema.
 - [ ] It declares an honest `compatibility.tip_version_range`.

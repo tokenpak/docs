@@ -23,7 +23,7 @@ are required; everything else is contextual.
 
 ## Error code catalog
 
-TIP-1.0 reserves the following codes. They are namespaced by area so a consumer
+TPK-1.0 reserves the following codes. They are namespaced by area so a consumer
 can branch on the prefix.
 
 | Area | Codes |
@@ -50,7 +50,7 @@ reserved code.
 {
   "code": "tip.policy.rate-limited",
   "message": "Request rejected: per-minute budget of 60 requests reached. Retry after the window resets or raise the limit in your routing config.",
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "profile": "tip-proxy",
   "request_id": "018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2",
   "retry_after_ms": 4200
@@ -66,7 +66,7 @@ The error a proxy returns when a peer requires a capability it does not publish
 {
   "code": "tip.capability.missing-required",
   "message": "Connection refused: peer requires 'tip.byte-preserved-passthrough', which this proxy does not publish. Enable byte-preserved passthrough or connect a proxy that supports it.",
-  "tip_version": "TIP-1.0",
+  "tip_version": "TPK-1.0",
   "profile": "tip-proxy",
   "details": {
     "required": ["tip.byte-preserved-passthrough"],

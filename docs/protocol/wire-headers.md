@@ -1,7 +1,7 @@
 # Wire headers (`X-TokenPak-*`)
 
 !!! warning "Not yet implemented in the reference proxy"
-    This page specifies the TIP-1.0 wire-header contract as designed and reserved
+    This page specifies the TPK-1.0 wire-header contract as designed and reserved
     in the registry schema. **The reference proxy does not currently emit or read
     any of these `X-TokenPak-*` headers.** They are not live on the wire today —
     do not build an integration against this page expecting them to show up in
@@ -9,7 +9,7 @@
     examples) as the specified target contract, not a description of current
     proxy behavior.
 
-TIP-1.0 defines a family of `X-TokenPak-*` headers carried on data-plane requests
+TPK-1.0 defines a family of `X-TokenPak-*` headers carried on data-plane requests
 and responses. They are **informational metadata**: they describe what a TIP
 component did with a request, but they never alter the request body. A component
 on a passthrough path preserves the underlying provider request byte-for-byte and
@@ -18,14 +18,14 @@ attaches these headers alongside it.
 - **Machine-readable source of truth:** [`headers-v1.json`](https://docs.tokenpak.ai/schemas/tip/headers-v1.json)
 
 The schema sets `additionalProperties: true` — a component may carry its own
-headers, but the names below are reserved by TIP-1.0 and carry the meanings
+headers, but the names below are reserved by TPK-1.0 and carry the meanings
 documented here.
 
 ## Core headers
 
 | Header | Format | Direction | Meaning |
 |---|---|---|---|
-| `X-TokenPak-TIP-Version` | `TIP-<n>.<n>` | request + response | TIP version the emitter is using (e.g. `TIP-1.0`). **Required on every TIP-aware request and response.** |
+| `X-TokenPak-TIP-Version` | `TIP-<n>.<n>` | request + response | TIP version the emitter is using (e.g. `TPK-1.0`). **Required on every TIP-aware request and response.** |
 | `X-TokenPak-Profile` | profile id | request + response | The emitter's profile: one of `tip-proxy`, `tip-companion`, `tip-adapter`, `tip-plugin`, `tip-dashboard-consumer`. |
 | `X-TokenPak-Capability` | comma-separated labels | request | Capability labels the emitter publishes for this request. Each token is a `tip.<name>` or `ext.<ns>.<name>` label. |
 | `X-TokenPak-Request-Id` | opaque string | request + response | Stable correlation id for telemetry, cache lookups, and logs. UUID v7 preferred. The request-side emitter sets it; the response-side echoes it unchanged. |
@@ -71,7 +71,7 @@ because the downstream adapter opted in:
 ```http
 POST /v1/messages HTTP/1.1
 Host: api.anthropic.com
-X-TokenPak-TIP-Version: TIP-1.0
+X-TokenPak-TIP-Version: TPK-1.0
 X-TokenPak-Profile: tip-proxy
 X-TokenPak-Capability: tip.compression.v1,tip.byte-preserved-passthrough
 X-TokenPak-Request-Id: 018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2
@@ -89,7 +89,7 @@ hit plus compression savings:
 
 ```http
 HTTP/1.1 200 OK
-X-TokenPak-TIP-Version: TIP-1.0
+X-TokenPak-TIP-Version: TPK-1.0
 X-TokenPak-Profile: tip-proxy
 X-TokenPak-Request-Id: 018f3b2c-7a41-7c9e-9b00-2d6f5a1e44c2
 X-TokenPak-Cache-Origin: proxy

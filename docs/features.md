@@ -13,11 +13,11 @@ All capabilities on this page ship in the Apache-2.0 open-source `tokenpak` pack
 
 | Category | Feature | Status | Notes |
 |----------|---------|--------|-------|
-| **Session Control** | Automatic Session Reroute (`tokenpak reroute`) | ✅ | Continue-vs-cold-start break-even forecasting, expired-cache TTL rewrite detection, topic-drift detection, TIP Handoff Paks, `advise` headers & `enforce` HTTP 402 mode |
-| | Pre-Send Spend Guard | ✅ | Pre-send circuit breaker with context-window protection on by default, opt-in per-request & rolling session dollar caps, and inline `[TIP: allow=once max=$X]` release |
+| **Session Control** | Automatic Session Reroute (`tokenpak reroute`) | ✅ | Continue-vs-cold-start break-even forecasting, expired-cache TTL rewrite detection, topic-drift detection, TPK Handoff Paks, `advise` headers & `enforce` HTTP 402 mode |
+| | Pre-Send TokenPakGuard | ✅ | Pre-send circuit breaker with context-window protection on by default, opt-in per-request & rolling session dollar caps, and inline `[TPK: allow=once max=$X]` release |
 | **Cache & Forecasting** | Prompt-Cache Forensics (`tokenpak cache-audit`) | ✅ | Read-only `monitor.db` audit of hit rates, net provider cache savings vs. write overhead, median TTFB, and exact cache-invalidation root causes |
 | | Calibrated Spend & Time Forecasting | ✅ | Empirical-Bayes p50/p90 output/cost/TTFB/duration bands (`/v1/messages/forecast`) + split-conformal session runway in Claude Code, Codex, and `tokenpak status` |
-| **TIP Spine** | Knowledge Paks (`tokenpak pak`) | ✅ | Local-first TIP-1.x Paks (Handoff, Vault, Recall, Decision), JSON schemas, and conformance checks (`tokenpak doctor --conformance`) |
+| **TokenPak Protocol (TPK)** | Knowledge Paks (`tokenpak pak`) | ✅ | Local-first TPK-1.x Paks (Handoff, Vault, Recall, Decision), JSON schemas, and conformance checks (`tokenpak doctor --conformance`) |
 | | Lazy `ctx://` Context & Handoff Toolkit (`tokenpak context`) | ✅ | Content-addressed lazy `ctx://` chunks (`tokenpak context hook`), handoff codebooks, calibrated deferral routing, and multi-arm fidelity gates |
 | **Core Proxy** | Multiple provider adapters | ✅ | Built-in adapters for Anthropic, OpenAI (Chat, Responses, Codex), Google Gemini, xAI Grok, plus passthrough |
 | | Byte-preserved passthrough | ✅ | Default forwarding leaves conversation turns byte-identical so provider prompt caches stay warm |
@@ -56,9 +56,9 @@ response = client.messages.create(
 )
 ```
 
-### Automatic Session Reroute & TIP Handoff Paks
+### Automatic Session Reroute & TPK Handoff Paks
 
-TokenPak evaluates continue-vs-cold-start economics on every request (`advise` mode by default, or `enforce` mode with HTTP `402` and `[TIP: reroute=skip]`), and exposes both a CLI and a local HTTP endpoint (`POST /v1/messages/reroute`). See the [Session Reroute guide](reroute.md).
+TokenPak evaluates continue-vs-cold-start economics on every request (`advise` mode by default, or `enforce` mode with HTTP `402` and `[TPK: reroute=skip]`), and exposes both a CLI and a local HTTP endpoint (`POST /v1/messages/reroute`). See the [Session Reroute guide](reroute.md).
 
 ### Prompt-Cache Forensics & Calibrated Forecasting
 
@@ -67,7 +67,7 @@ Inspect cache health and per-request telemetry locally with zero provider calls:
 ```bash
 tokenpak cache-audit --hours 24          # hit rates, net cache savings, invalidation causes
 tokenpak reroute status --hours 24       # active config + saveable session reroutes
-tokenpak status                          # proxy health, Spend Guard, session runway
+tokenpak status                          # proxy health, TokenPakGuard, session runway
 tokenpak savings                         # causal savings ledger
 ```
 
@@ -90,7 +90,7 @@ reroute:
   horizon_turns: 6
   drift_threshold: 0.72
 
-spend_guard:
+tokenpak_guard:
   enabled: true
   default_context_window_percent: 90
   block_cost_usd: 0.0      # set > 0 to enforce per-request dollar cap

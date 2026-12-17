@@ -8,7 +8,7 @@ status: current
 
 # How TokenPak fits with gateways and observability tools
 
-TokenPak is a local proxy for coding agents that records each request and shows how far the session can go: measured usage, estimated cost, burn and runway. It adds request records, session economics and Spend Guard, and it runs alongside gateways and observability tools such as LiteLLM; it does not replace them.
+TokenPak is a local proxy for coding agents that records each request and shows how far the session can go: measured usage, estimated cost, burn and runway. It adds request records, session economics and TokenPakGuard, and it runs alongside gateways and observability tools such as LiteLLM; it does not replace them.
 
 This page describes TokenPak only. For what any other project offers, read that project's own documentation.
 
@@ -66,7 +66,7 @@ This page describes TokenPak only. For what any other project offers, read that 
 
 ## Run TokenPak beside a gateway
 
-TokenPak adds request records, session economics and Spend Guard. It does not replace a gateway or an observability tool, so you can run both. LiteLLM is a tested adapter; see the [LiteLLM guide](adapters/litellm.md) for the integration patterns. For what a gateway or observability tool offers, see that project's own documentation.
+TokenPak adds request records, session economics and TokenPakGuard. It does not replace a gateway or an observability tool, so you can run both. LiteLLM is a tested adapter; see the [LiteLLM guide](adapters/litellm.md) for the integration patterns. For what a gateway or observability tool offers, see that project's own documentation.
 
 ---
 

@@ -69,7 +69,7 @@ These are the workflows where beta feedback is most valuable. Pick whichever mat
 2. **Coding assistant** — Claude Code or Codex (first-class); Cursor, Cline, Continue and Aider are compatibility targets, not yet independently verified. Run a real task end to end (open a feature branch, ask for a refactor, iterate). Inspect recorded usage with `tokenpak savings`; inspect provider-cache versus TokenPak attribution with `tokenpak status --tip-cache`.
 3. **Long multi-turn session** — extended chat or pair-programming session where the context keeps growing. Watch measured usage, burn and runway in the session footer or `tokenpak status`.
 4. **CLI / SDK script** — short Python or shell scripts that hit the LLM API directly. Inspect recorded usage with `tokenpak savings`.
-5. **Spend Guard** — set a deliberate low cap and trigger the pre-send 402: `tokenpak budget --help` for knobs. Worth verifying behavior in your environment before relying on it.
+5. **TokenPakGuard** — set a deliberate low cap and trigger the pre-send 402: `tokenpak budget --help` for knobs. Worth verifying behavior in your environment before relying on it.
 6. **Vault indexing** — point `tokenpak index <dir>` at a project and try `tokenpak search "<query>"`. We want to know if results match what you'd expect.
 
 ## What savings to expect
