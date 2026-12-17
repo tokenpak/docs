@@ -1,7 +1,7 @@
 ---
 title: "Features"
 created: 2026-03-24T19:05:55Z
-updated: 2026-12-10
+updated: 2026-12-17
 ---
 # Feature Matrix
 
@@ -17,12 +17,12 @@ All capabilities on this page ship in the Apache-2.0 open-source `tokenpak` pack
 | | Pre-Send Spend Guard | ✅ | Pre-send circuit breaker with context-window protection on by default, opt-in per-request & rolling session dollar caps, and inline `[TIP: allow=once max=$X]` release |
 | **Cache & Forecasting** | Prompt-Cache Forensics (`tokenpak cache-audit`) | ✅ | Read-only `monitor.db` audit of hit rates, net provider cache savings vs. write overhead, median TTFB, and exact cache-invalidation root causes |
 | | Calibrated Spend & Time Forecasting | ✅ | Empirical-Bayes p50/p90 output/cost/TTFB/duration bands (`/v1/messages/forecast`) + split-conformal session runway in Claude Code, Codex, and `tokenpak status` |
-| **TIP Spine** | Portable Knowledge Paks (`tokenpak pak`) | ✅ | Local-first TIP-1.x Paks (Handoff, Vault, Recall, Decision), JSON schemas, and conformance checks (`tokenpak doctor --conformance`) |
-| | Lazy `ctx://` Context & Handoff Toolkit (`tokenpak ica`) | ✅ | Content-addressed lazy `ctx://` chunks (`tokenpak ica hook`), CTP codebooks, calibrated deferral routing, and multi-arm fidelity gates |
+| **TIP Spine** | Knowledge Paks (`tokenpak pak`) | ✅ | Local-first TIP-1.x Paks (Handoff, Vault, Recall, Decision), JSON schemas, and conformance checks (`tokenpak doctor --conformance`) |
+| | Lazy `ctx://` Context & Handoff Toolkit (`tokenpak context`) | ✅ | Content-addressed lazy `ctx://` chunks (`tokenpak context hook`), handoff codebooks, calibrated deferral routing, and multi-arm fidelity gates |
 | **Core Proxy** | Multiple provider adapters | ✅ | Built-in adapters for Anthropic, OpenAI (Chat, Responses, Codex), Google Gemini, xAI Grok, plus passthrough |
 | | Byte-preserved passthrough | ✅ | Default forwarding leaves conversation turns byte-identical so provider prompt caches stay warm |
 | | Routing policy | ⚠️ | Configuration and observe-mode records; automatic model changes and fallback enforcement are opt-in |
-| **Observability** | Local SQLite Flight Recorder (`monitor.db`) | ✅ | Metadata-only request ledger (model, tokens, cache reads/writes, latency, causal cost attribution); prompt bodies are not stored by default |
+| **Observability** | Local SQLite Request Log (`monitor.db`) | ✅ | Metadata-only request ledger (model, tokens, cache reads/writes, latency, causal cost attribution); prompt bodies are not stored by default |
 | | Token usage & savings reports | ✅ | CLI (`tokenpak cost`, `tokenpak savings`, `tokenpak report`), CSV/JSON export, TUI & web dashboard |
 | **Vault Integration** | Document indexing & semantic search | ✅ | Index local files (`.md`, `.txt`, `.pdf`, code AST/symbols) and search without an LLM call |
 | | Context injection | ⚠️ | Off by default; opt-in via `TOKENPAK_VAULT_INJECTION` |
