@@ -2,7 +2,7 @@
 title: TokenPak
 rung: 1
 audience: Developers evaluating or getting started with TokenPak.
-updated: 2026-12-10
+updated: 2026-12-21
 status: current
 hide:
   - navigation
@@ -18,11 +18,11 @@ and your upstream provider. Default passthrough preserves conversation turns
 byte-for-byte so provider prompt caches stay warm, while giving you real-time
 visibility and pre-send economic control over every request.
 
-**Know how far your agent can go — and exactly when to start fresh.**
+**Estimate the cost of your next turn and decide when to start fresh.**
 
-- **Automatic Session Reroute (`tokenpak reroute`):** Evaluates continue-vs-cold-start
-  break-even economics on every turn across warm prompt caches, expired 5-minute
-  TTL `1.25×` rewrite penalties, and off-topic topic pivots. Generates a compact
+- **Automatic Session Reroute (`tokenpak reroute`):** Compares the estimated
+  cost of continuing a conversation with starting a new one. The result depends
+  on model pricing, cache state and how many turns remain. It can generate a compact
   **TIP-1.x Handoff Pak** automatically (`advise` response headers by default, or
   `enforce` HTTP `402` circuit breaker with `[TIP: reroute=skip]`). See
   [Session Reroute](reroute.md).
@@ -90,12 +90,13 @@ tokenpak serve --profile balanced --stats-footer # terminal 1
 tokenpak codex                                   # terminal 2 (or: tokenpak claude)
 ```
 
-Then inspect your cache health and session reroute economics:
+Inspect recent cache use and session estimates. The last command simulates
+an expired cache offline with Claude Fable 5.2 pricing.
 
 ```bash
 tokenpak cache-audit --hours 24
 tokenpak reroute status --hours 24
-tokenpak reroute simulate --history-tokens 80000 --cache expired
+tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cache expired
 ```
 
 → [5-minute Quick Start](QUICKSTART.md)
