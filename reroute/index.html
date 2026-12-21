@@ -3363,22 +3363,14 @@ continuing the current session (with a warm, expired, or cold prompt cache)
 beats cold-starting a fresh session seeded with a compact <strong>TPK Handoff Pak</strong>.</p>
 <hr />
 <h2 id="why-continuing-a-cached-session-is-not-always-cheaper">Why continuing a cached session is not always cheaper<a class="headerlink" href="#why-continuing-a-cached-session-is-not-always-cheaper" title="Permanent link">&para;</a></h2>
-<p>Provider prompt caching cuts repeated prefix read costs by up to 90%, so
-continuing a warm thread often wins on short on-topic follow-ups. Continuing
-<strong>loses</strong> in three common situations:</p>
-<ol>
-<li><strong>Expired cache TTL rewrite penalty:</strong> Once an ephemeral prompt cache expires
-   (for example, 5 minutes idle on Anthropic), the next turn rewrites the entire
-   accumulated history at <code>1.25×</code> input cost. Starting fresh with a compact TIP
-   Handoff Pak wins on <strong>Turn 1</strong>.</li>
-<li><strong>Off-topic pivots on a warm session:</strong> Even while your cache is warm,
-   switching to an unrelated subsystem drags 50k–150k stale tokens into every
-   subsequent turn while diluting focus. Dropping stale history breaks even in
-   1–4 turns.</li>
-<li><strong>Uncached routes or deep context bloat:</strong> Without active caching, or once
-   accumulated history pushes past 70% of the context window, re-sending raw
-   history compounds cost on every turn.</li>
-</ol>
+<p>A provider can charge less to read a cached prompt than to write a shorter
+one. If you have one small edit left, keeping a warm session can cost less.
+After the cache expires, the provider may charge to write the history again.</p>
+<p>Compare the cumulative costs at the number of turns you expect to need.
+The first row where starting fresh costs less depends on the model, cache
+lifetime and handoff size. There may be no such row in the simulated period.
+If the new session must reread files or repeat checks, allow for that extra
+work before deciding to switch.</p>
 <hr />
 <h2 id="modes">Modes<a class="headerlink" href="#modes" title="Permanent link">&para;</a></h2>
 <table>
@@ -3434,9 +3426,12 @@ continuing a warm thread often wins on short on-topic follow-ups. Continuing
 <div class="highlight"><pre><span></span><code><span class="c1"># Show active reroute config and scan recent monitor.db sessions</span>
 tokenpak<span class="w"> </span>reroute<span class="w"> </span>status<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span>
 
-<span class="c1"># Run offline turn-by-turn break-even simulations</span>
-tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">80000</span><span class="w"> </span>--cache<span class="w"> </span>expired
-tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">95000</span><span class="w"> </span>--cache<span class="w"> </span>warm<span class="w"> </span>--drift<span class="w"> </span><span class="m">0</span>.85
+<span class="c1"># Compare the same conversation with a warm or expired cache, offline</span>
+tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--model<span class="w"> </span>claude-fable-5-2<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">80000</span><span class="w"> </span>--cache<span class="w"> </span>warm
+tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--model<span class="w"> </span>claude-fable-5-2<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">80000</span><span class="w"> </span>--cache<span class="w"> </span>expired
+
+<span class="c1"># Model a change of topic</span>
+tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--model<span class="w"> </span>claude-fable-5-2<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">95000</span><span class="w"> </span>--cache<span class="w"> </span>warm<span class="w"> </span>--drift<span class="w"> </span><span class="m">0</span>.85
 
 <span class="c1"># Evaluate a live session or request JSON and display the TPK Handoff Pak</span>
 tokenpak<span class="w"> </span>reroute<span class="w"> </span>check<span class="w"> </span>--request-json<span class="w"> </span>request.json<span class="w"> </span>--pack
@@ -3450,7 +3445,7 @@ tokenpak<span class="w"> </span>reroute<span class="w"> </span>pack<span class="
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>http://127.0.0.1:8766/v1/messages/reroute<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
-<span class="s1">    &quot;model&quot;: &quot;claude-sonnet-4-6&quot;,</span>
+<span class="s1">    &quot;model&quot;: &quot;claude-fable-5-2&quot;,</span>
 <span class="s1">    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Switch gears to Kubernetes ingress TLS&quot;}],</span>
 <span class="s1">    &quot;history_tokens&quot;: 85000,</span>
 <span class="s1">    &quot;system_tokens&quot;: 8000,</span>

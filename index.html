@@ -3283,11 +3283,11 @@
 and your upstream provider. Default passthrough preserves conversation turns
 byte-for-byte so provider prompt caches stay warm, while giving you real-time
 visibility and pre-send economic control over every request.</p>
-<p><strong>Know how far your agent can go — and exactly when to start fresh.</strong></p>
+<p><strong>Estimate the cost of your next turn and decide when to start fresh.</strong></p>
 <ul>
-<li><strong>Automatic Session Reroute (<code>tokenpak reroute</code>):</strong> Evaluates continue-vs-cold-start
-  break-even economics on every turn across warm prompt caches, expired 5-minute
-  TTL <code>1.25×</code> rewrite penalties, and off-topic topic pivots. Generates a compact
+<li><strong>Automatic Session Reroute (<code>tokenpak reroute</code>):</strong> Compares the estimated
+  cost of continuing a conversation with starting a new one. The result depends
+  on model pricing, cache state and how many turns remain. It can generate a compact
   <strong>TIP-1.x Handoff Pak</strong> automatically (<code>advise</code> response headers by default, or
   <code>enforce</code> HTTP <code>402</code> circuit breaker with <code>[TIP: reroute=skip]</code>). See
   <a href="reroute/">Session Reroute</a>.</li>
@@ -3349,10 +3349,11 @@ operates no cloud relay and requires no application code changes.</p>
 tokenpak<span class="w"> </span>serve<span class="w"> </span>--profile<span class="w"> </span>balanced<span class="w"> </span>--stats-footer<span class="w"> </span><span class="c1"># terminal 1</span>
 tokenpak<span class="w"> </span>codex<span class="w">                                   </span><span class="c1"># terminal 2 (or: tokenpak claude)</span>
 </code></pre></div>
-<p>Then inspect your cache health and session reroute economics:</p>
+<p>Inspect recent cache use and session estimates. The last command simulates
+an expired cache offline with Claude Fable 5.2 pricing.</p>
 <div class="highlight"><pre><span></span><code>tokenpak<span class="w"> </span>cache-audit<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span>
 tokenpak<span class="w"> </span>reroute<span class="w"> </span>status<span class="w"> </span>--hours<span class="w"> </span><span class="m">24</span>
-tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">80000</span><span class="w"> </span>--cache<span class="w"> </span>expired
+tokenpak<span class="w"> </span>reroute<span class="w"> </span>simulate<span class="w"> </span>--model<span class="w"> </span>claude-fable-5-2<span class="w"> </span>--history-tokens<span class="w"> </span><span class="m">80000</span><span class="w"> </span>--cache<span class="w"> </span>expired
 </code></pre></div>
 <p>→ <a href="QUICKSTART/">5-minute Quick Start</a>
 → <a href="reroute/">Session Reroute Guide</a></p>
