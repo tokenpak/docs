@@ -2,7 +2,7 @@
 title: "TokenPak Session Reroute"
 rung: 2
 audience: Developers configuring automatic continue-vs-cold-start session forecasting and TPK Handoff Paks.
-updated: 2026-12-10
+updated: 2026-12-21
 status: current
 ---
 
@@ -17,21 +17,15 @@ beats cold-starting a fresh session seeded with a compact **TPK Handoff Pak**.
 
 ## Why continuing a cached session is not always cheaper
 
-Provider prompt caching cuts repeated prefix read costs by up to 90%, so
-continuing a warm thread often wins on short on-topic follow-ups. Continuing
-**loses** in three common situations:
+A provider can charge less to read a cached prompt than to write a shorter
+one. If you have one small edit left, keeping a warm session can cost less.
+After the cache expires, the provider may charge to write the history again.
 
-1. **Expired cache TTL rewrite penalty:** Once an ephemeral prompt cache expires
-   (for example, 5 minutes idle on Anthropic), the next turn rewrites the entire
-   accumulated history at `1.25×` input cost. Starting fresh with a compact TIP
-   Handoff Pak wins on **Turn 1**.
-2. **Off-topic pivots on a warm session:** Even while your cache is warm,
-   switching to an unrelated subsystem drags 50k–150k stale tokens into every
-   subsequent turn while diluting focus. Dropping stale history breaks even in
-   1–4 turns.
-3. **Uncached routes or deep context bloat:** Without active caching, or once
-   accumulated history pushes past 70% of the context window, re-sending raw
-   history compounds cost on every turn.
+Compare the cumulative costs at the number of turns you expect to need.
+The first row where starting fresh costs less depends on the model, cache
+lifetime and handoff size. There may be no such row in the simulated period.
+If the new session must reread files or repeat checks, allow for that extra
+work before deciding to switch.
 
 ---
 
@@ -82,9 +76,12 @@ Environment variable overrides:
 # Show active reroute config and scan recent monitor.db sessions
 tokenpak reroute status --hours 24
 
-# Run offline turn-by-turn break-even simulations
-tokenpak reroute simulate --history-tokens 80000 --cache expired
-tokenpak reroute simulate --history-tokens 95000 --cache warm --drift 0.85
+# Compare the same conversation with a warm or expired cache, offline
+tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cache warm
+tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cache expired
+
+# Model a change of topic
+tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 95000 --cache warm --drift 0.85
 
 # Evaluate a live session or request JSON and display the TPK Handoff Pak
 tokenpak reroute check --request-json request.json --pack
@@ -103,7 +100,7 @@ Evaluate any `/v1/messages`-shaped request locally with zero upstream calls:
 curl -s http://127.0.0.1:8766/v1/messages/reroute \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "claude-sonnet-4-6",
+    "model": "claude-fable-5-2",
     "messages": [{"role": "user", "content": "Switch gears to Kubernetes ingress TLS"}],
     "history_tokens": 85000,
     "system_tokens": 8000,
